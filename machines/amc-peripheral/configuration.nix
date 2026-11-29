@@ -1663,6 +1663,30 @@ in {
     };
   };
 
+  # ── Player dashboard ───────────────────────────────────────────────
+  # SvelteKit adapter-node on 127.0.0.1:7010; nginx is the only ingress.
+  # Deliberately NOT under /var/www/www.aseanmotorclub.com: amc-web's CD
+  # rsyncs --delete into that root and deletes separately managed trees.
+  services.nginx.virtualHosts."dashboard.aseanmotorclub.com" = {
+    enableACME = true;
+    forceSSL = true;
+    locations."/" = {
+      proxyPass = "http://127.0.0.1:7010";
+      extraConfig = ''
+        client_max_body_size 256k;
+      '';
+    };
+    # The callback carries a one-time OAuth code in the query string —
+    # never write it to an access log. SEC-S-05 pins this directive.
+    locations."/auth/" = {
+      proxyPass = "http://127.0.0.1:7010";
+      extraConfig = ''
+        access_log off;
+        client_max_body_size 8k;
+      '';
+    };
+  };
+
   services.tailscale = {
     enable = true;
   };

@@ -897,6 +897,14 @@
                 group = "hermes";
                 mode = "440";
               };
+              # Dashboard SESSION_SECRET only (root 0400: systemd's service
+              # manager reads EnvironmentFile as root, so DynamicUser works).
+              # The committed .age is a no-key placeholder — the owner must
+              # re-encrypt a generated value host-side before any traffic.
+              age.secrets.dashboard-sso = {
+                file = ./secrets/dashboard-sso.age;
+                mode = "400";
+              };
               age.secrets.opencode-peripheral = {
                 file = ./secrets/opencode-peripheral.age;
                 mode = "400";
@@ -953,6 +961,15 @@
                     renderUrl = "http://100.126.244.10:7004";
                   };
                   snapshotRemoteUrl = "http://127.0.0.1:18099";
+                };
+                # Infrastructure only: the app code ships from the separate
+                # amc-dashboard repo, so the unit stays in restart-backoff and
+                # the vhost 502s until that release is published. The env file
+                # is a no-key placeholder until the owner re-encrypts it.
+                dashboard = {
+                  enable = true;
+                  environmentFile = config.age.secrets.dashboard-sso.path;
+                  publicUrl = "https://dashboard.aseanmotorclub.com";
                 };
               };
 
