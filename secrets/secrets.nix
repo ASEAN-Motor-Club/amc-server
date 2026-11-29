@@ -7,6 +7,7 @@ in {
   "tailscale.age".publicKeys = [owner asean-mt-server];
   "backend.age".publicKeys = [owner peripheral asean-mt-server];
   "backend-staging.age".publicKeys = [owner asean-mt-server peripheral];
+  "dashboard-sso.age".publicKeys = [owner peripheral];
   "cookies.age".publicKeys = [owner peripheral asean-mt-server];
   "ecoUserToken.age".publicKeys = [owner peripheral asean-mt-server];
   "github-pat.age".publicKeys = [owner peripheral];
