@@ -1124,6 +1124,9 @@
 
                         Explore the full C1 map, drive with the community, or run Time Attack.
 
+                        Optional: Cathe0n's ToyotaMRS is installed on this server — get the
+                        client mod from the Discord if you want to drive it.
+
                         Commands:
                         /tps — list available teleport destinations.
                         /tp <name> — teleport to a listed destination.
