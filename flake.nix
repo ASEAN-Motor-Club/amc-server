@@ -112,6 +112,12 @@
                   target="127.0.0.1"
                   port="${toString config.services.gameSyslog.relpPort}"
                   template="with_filename"
+                  queue.type="LinkedList"
+                  queue.filename="omrelp-mt"
+                  queue.saveOnShutdown="on"
+                  queue.maxDiskSpace="256m"
+                  action.resumeRetryCount="-1"
+                  action.resumeInterval="5"
                 )
               }
             '';
