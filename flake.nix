@@ -5,7 +5,7 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-25.05";
     flake-parts.url = "github:hercules-ci/flake-parts";
     motortown-server = {
-      url = "git+https://github.com/ASEAN-Motor-Club/motortown-server-flake.git?lfs=1&allRefs=1&rev=8015d2fbb64e85c3daf65623cf75c294c613b5ed";
+      url = "git+https://github.com/ASEAN-Motor-Club/motortown-server-flake.git?lfs=1&allRefs=1&rev=ce819d44e7875fabebecd08df158f2950da52968";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     necesse-server = {

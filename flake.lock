@@ -39,11 +39,11 @@
         "uv2nix": "uv2nix"
       },
       "locked": {
-        "lastModified": 1796014390,
-        "narHash": "sha256-wwIG8HF708eoktBnxLZ13CAtrKPX+95DBrmzbSDuQC0=",
+        "lastModified": 1796016971,
+        "narHash": "sha256-1i9aAy5pUHMbh1hWbyLQuD7O1MJjxd75dlD93nQVK84=",
         "owner": "ASEAN-Motor-Club",
         "repo": "amc-backend",
-        "rev": "f0d9977a40554da375306b9c6ccf63715b521baa",
+        "rev": "3ff5379114526370bd1ee4e1b4ed6c1852d271dd",
         "type": "github"
       },
       "original": {
@@ -494,12 +494,12 @@
       },
       "locked": {
         "allRefs": true,
-        "lastModified": 1795619243,
+        "lastModified": 1796016947,
         "lfs": true,
-        "narHash": "sha256-8g4Yr4eh0KS+W3nM7PUTkGMpvdIma3sW+e069E5LYMQ=",
+        "narHash": "sha256-gU352xwJGmH5sVshWU/XsW6ntPh43D/nU2J0aTD+s20=",
         "ref": "refs/heads/master",
-        "rev": "8015d2fbb64e85c3daf65623cf75c294c613b5ed",
-        "revCount": 186,
+        "rev": "ce819d44e7875fabebecd08df158f2950da52968",
+        "revCount": 187,
         "submodules": true,
         "type": "git",
         "url": "https://github.com/ASEAN-Motor-Club/motortown-server-flake.git"
