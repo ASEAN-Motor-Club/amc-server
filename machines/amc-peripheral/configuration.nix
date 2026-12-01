@@ -707,6 +707,14 @@ in {
         sourceRoot = ".";
         installPhase = "mkdir -p $out; cp -R * $out/;";
       };
+      dokuwiki-template-mikio = pkgs.stdenv.mkDerivation {
+        name = "mikio";
+        src = pkgs.fetchzip {
+          url = "https://github.com/nomadjimbob/mikio/archive/refs/tags/2026-08-14.tar.gz";
+          sha256 = "0sk9pdfrv9k1v3ad51v4mdlnfhmv37m0mpaknjj2bg87ic7s0kg3";
+        };
+        installPhase = "mkdir -p $out; cp -R . $out/;";
+      };
     in {
       "wiki.aseanmotorclub.com" = {
         package = dokuwiki2026;
@@ -718,9 +726,20 @@ in {
           dokuwiki-plugin-oauth
           dokuwiki-plugin-oauthgeneric
         ];
+        templates = [ dokuwiki-template-mikio ];
         settings = {
           title = "ASEAN Motor Club";
           tagline = "AMC Wiki for Motor Town: Behind The Wheel";
+          # Mikio (Bootstrap 4) instead of the 2012 stock template: hero header,
+          # navbar, dark-mode toggle and a right sidebar nav.
+          template = "mikio";
+          tpl.mikio = {
+            showLightDark = true;
+            autoLightDark = true;
+            navbarPosLeft = "custom";
+            navbarCustomMenuText = "https://www.aseanmotorclub.com|Website;https://dashboard.aseanmotorclub.com|Dashboard;https://discord.gg/aseanmotorclub|Discord";
+            searchUseTypeahead = true;
+          };
           useacl = false;
           userewrite = true;
           updatecheck = false;
