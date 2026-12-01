@@ -65,11 +65,11 @@
         "uv2nix": "uv2nix_2"
       },
       "locked": {
-        "lastModified": 1795933757,
-        "narHash": "sha256-hEiLA1M/OZN4SA3PVMLaZjTPmadMNa116sPGVQ0JkYw=",
+        "lastModified": 1796115749,
+        "narHash": "sha256-/D7bX/j6ap03ao/WCuEAc/oTO6aaYpccT1ThRUdg8p8=",
         "owner": "ASEAN-Motor-Club",
         "repo": "amc-peripheral",
-        "rev": "46688f1afafbda6b42984b7d9c8dcffc6ca9468d",
+        "rev": "d0f0e9a4bf7bd60801e5ce97bc7f1f36b2cc6977",
         "type": "github"
       },
       "original": {
@@ -507,7 +507,7 @@
       "original": {
         "allRefs": true,
         "lfs": true,
-        "rev": "8015d2fbb64e85c3daf65623cf75c294c613b5ed",
+        "rev": "ce819d44e7875fabebecd08df158f2950da52968",
         "type": "git",
         "url": "https://github.com/ASEAN-Motor-Club/motortown-server-flake.git"
       }
