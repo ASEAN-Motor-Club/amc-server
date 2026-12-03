@@ -384,6 +384,19 @@
               SlideZone_Attachments_P = true;
               ProxyTech_RepairKit_P = true;
               "zzzzSlideZone_ProxyTech_Compat_7.20_P" = true;
+              # DTF industry/pyramid set for 0.7.20: DataTableFramework +
+              # AMC Industry v0.5.0 (DTFCompat) + Pyramid v0.9.2 SERVER.
+              # The DTF-based Items.uasset already includes
+              # Items_MajasDetailWorks, Items_SlidesAttachments,
+              # Items_ProxyRepair and Items_AMCIndustry, so all existing
+              # Maja/SlideZone/ProxyTech rows are preserved. The zzzzz_
+              # ..._100_P names sort after and outrank
+              # zzzzSlideZone_ProxyTech_Compat_7.20_P by UE patch priority,
+              # making this composite the winner without disabling any
+              # existing mod entry.
+              "AAAA_DataTableFramework_99_P" = true;
+              "zzzzz_AMC_Industry_v0.5.0_0.7.20_DTFCompat_100_P" = true;
+              "zzzzz_AMC_Pyramid_v0.9.2_0.7.20_SERVER_100_P" = true;
             };
             engineIni = ''
               mh.maxCombinedVehicleLength=20000
