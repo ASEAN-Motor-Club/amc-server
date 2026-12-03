@@ -1361,7 +1361,7 @@
                   bAllowCompanyAIDriver = true;
                   MaxHousingPlotRentalPerPlayer = 20;
                   MaxHousingPlotRentalDays = 15;
-                  HousingPlotRentalPriceRatio = 5.0;
+                  HousingPlotRentalPriceRatio = 0.01;
                   bAllowModdedVehicle = true;
                   NPCVehicleDensity = 0.0;
                   NPCPoliceDensity = 0.0;
