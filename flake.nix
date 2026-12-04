@@ -1312,6 +1312,24 @@
                   # and needs the DataTable Framework; verify it does not
                   # clobber 0.7.20 vanilla rows.
                   qxZap_satigt3_MoreAttachments_P = true;
+                  # AMC Missiles v0.1.0 (0.7.20 test build): 3 constructible
+                  # buildings (Launch Complex / Missile Assembly Plant /
+                  # Uranium Enrichment Plant), 3 cargos (Ballistic Missile,
+                  # Uranium Ore [Dump, IronOre-based], Enriched Uranium) and
+                  # the Quarry 05 ore source.
+                  #   SERVER pak 12,474,816 B sha256 85d67397…fba5
+                  #   CARGO  pak  1,914,588 B sha256 6ded1abb…d06a
+                  # The CARGO pak is the _102_P build, NOT the published
+                  # _101_P: it hosts the UraniumOre row in its own
+                  # Cargos_AMCMissile child instead of replacing vanilla
+                  # Cargos_01, and its Cargos composite registers
+                  # Cargos_ScheduleI as an import-only parent. That keeps
+                  # Schedule_I's cargo rows (CocaPaste et al.) alive —
+                  # zzz_AMC_* sorts after Schedule_I_v*, so a composite that
+                  # did not name Cargos_ScheduleI would drop them silently.
+                  # Do not swap in the store's _101_P here.
+                  "zzz_AMC_Missile_v0.1.0_0.7.20_SERVER_101_P" = true;
+                  "zzz_AMC_MissileCargo_v0.1.0_0.7.20_DTFCompat_102_P" = true;
                   # C1 Shuto loop dedicated-server pak (WindowsServer cook of the
                   # C1 project, 61,986,235 B, sha256 ed3fcfd5a8d20546d8a412dd8521
                   # 8226ac812c9bb0ac9393fd713903075d83f6). Render assets stripped,
