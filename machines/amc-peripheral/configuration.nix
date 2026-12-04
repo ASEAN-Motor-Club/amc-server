@@ -726,7 +726,7 @@ in {
           dokuwiki-plugin-oauth
           dokuwiki-plugin-oauthgeneric
         ];
-        templates = [ dokuwiki-template-mikio ];
+        templates = [dokuwiki-template-mikio];
         settings = {
           title = "ASEAN Motor Club";
           tagline = "AMC Wiki for Motor Town: Behind The Wheel";
