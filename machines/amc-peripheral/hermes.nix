@@ -162,8 +162,8 @@ in {
             IMAGE_TAG="hermes-agent:local"
             # Bump this when the Dockerfile.slim changes force a rebuild
             # even if the upstream rev hasn't changed.
-            # (5 = v0.23.6 slim: no root npm install, install stamp baked)
-            DOCKERFILE_VERSION="5"
+            # (6 = v0.23.6 slim: UV_PYTHON_INSTALL_DIR outside /opt/data volume)
+            DOCKERFILE_VERSION="6"
             BUILD_KEY="$REV:$DOCKERFILE_VERSION"
 
             # Check if we already have an image built for this rev+dockerfile combo
@@ -239,6 +239,7 @@ in {
           npm cache clean --force
       RUN chown -R hermes:hermes /opt/hermes
       USER hermes
+      ENV UV_PYTHON_INSTALL_DIR=/opt/hermes/.uv-python
       RUN uv venv && uv pip install --no-cache-dir -e ".[all,messaging,exa,documents,otlp]"
       ENV HERMES_HOME=/opt/data
       ENV PATH="/opt/hermes/.venv/bin:''${PATH}"
@@ -360,7 +361,7 @@ in {
       IMAGE_TAG="hermes-agent:local"
       REV="${hermesRev}"
       REV_FILE="/var/lib/hermes-agent/.hermes-rev"
-      DOCKERFILE_VERSION="5"
+      DOCKERFILE_VERSION="6"
       BUILD_KEY="$REV:$DOCKERFILE_VERSION"
 
       # Check if we have an image built for the current build key
