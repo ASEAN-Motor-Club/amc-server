@@ -162,8 +162,8 @@ in {
             IMAGE_TAG="hermes-agent:local"
             # Bump this when the Dockerfile.slim changes force a rebuild
             # even if the upstream rev hasn't changed.
-            # (7 = v0.23.6 slim: install ca-certificates + SSL env defaults)
-            DOCKERFILE_VERSION="7"
+            # (8 = v0.23.6 slim: build SQLite 3.53.4 + system python3 venv to fix WAL-reset bug)
+            DOCKERFILE_VERSION="8"
             BUILD_KEY="$REV:$DOCKERFILE_VERSION"
 
             # Check if we already have an image built for this rev+dockerfile combo
@@ -205,6 +205,27 @@ in {
 
             # Use slim Dockerfile (skips Playwright/Chromium)
             cat > "$WORK/hermes/Dockerfile.slim" << 'SLIM'
+      FROM debian:13.4 AS sqlite_build
+      ARG SQLITE_AUTOCONF_VERSION=3530400
+      ARG SQLITE_SHA256=0e9483900e92cd5de8fd48d16bf9200145a61f7fd5be542a5ac81d8a9516eb9c
+      RUN apt-get update && \
+          apt-get install -y --no-install-recommends build-essential ca-certificates curl && \
+          rm -rf /var/lib/apt/lists/* && \
+          (curl -fsSL --retry 3 --connect-timeout 15 --max-time 60 \
+              -o /tmp/sqlite.tar.gz \
+              "https://sqlite.org/2026/sqlite-autoconf-$SQLITE_AUTOCONF_VERSION.tar.gz" || \
+           curl -fsSL --retry 3 --connect-timeout 15 --max-time 120 \
+              -o /tmp/sqlite.tar.gz \
+              "https://sources.buildroot.net/sqlite/sqlite-autoconf-$SQLITE_AUTOCONF_VERSION.tar.gz") && \
+          printf '%s  %s\n' "$SQLITE_SHA256" /tmp/sqlite.tar.gz > /tmp/sqlite.sha256 && \
+          sha256sum -c /tmp/sqlite.sha256 && \
+          tar -xzf /tmp/sqlite.tar.gz -C /tmp && \
+          cd "/tmp/sqlite-autoconf-$SQLITE_AUTOCONF_VERSION" && \
+          CFLAGS="-O2 -DSQLITE_ENABLE_FTS3 -DSQLITE_ENABLE_FTS3_PARENTHESIS -DSQLITE_ENABLE_FTS4 -DSQLITE_ENABLE_FTS5 -DSQLITE_ENABLE_RTREE -DSQLITE_ENABLE_GEOPOLY -DSQLITE_ENABLE_COLUMN_METADATA -DSQLITE_ENABLE_UNLOCK_NOTIFY -DSQLITE_ENABLE_DBSTAT_VTAB -DSQLITE_ENABLE_DBPAGE_VTAB -DSQLITE_ENABLE_MATH_FUNCTIONS -DSQLITE_ENABLE_PREUPDATE_HOOK -DSQLITE_ENABLE_SESSION -DSQLITE_SECURE_DELETE -DSQLITE_THREADSAFE=1 -DSQLITE_MAX_VARIABLE_NUMBER=250000" \
+              ./configure --prefix=/opt/sqlite-fixed --disable-static && \
+          make -j"$(nproc)" && \
+          make install
+
       FROM ghcr.io/astral-sh/uv:0.11.6-python3.13-trixie AS uv_source
       FROM tianon/gosu:1.19-trixie AS gosu_source
       # Node 26 source stage — Debian trixie's nodejs is 20.x (EOL Apr 2026)
@@ -216,11 +237,16 @@ in {
       ENV PLAYWRIGHT_BROWSERS_PATH=/opt/hermes/.playwright
       RUN apt-get update && \
           apt-get install -y --no-install-recommends \
-              build-essential ca-certificates curl python3 ripgrep ffmpeg gcc python3-dev libffi-dev procps git openssh-client tini \
+              build-essential ca-certificates curl python3 python3-venv ripgrep ffmpeg gcc python3-dev libffi-dev procps git openssh-client tini \
               libnss3 libnspr4 libcups2 libatk1.0-0 libatk-bridge2.0-0 libatspi2.0-0 \
               libxcomposite1 libxdamage1 libxtst6 libxrandr2 libgbm1 libdrm2 libxkbcommon0 \
               libasound2t64 libpango-1.0-0 libcairo2 && \
           rm -rf /var/lib/apt/lists/*
+      COPY --from=sqlite_build /opt/sqlite-fixed/lib/libsqlite3.so.3.53.4 /usr/local/lib/
+      RUN ln -sf libsqlite3.so.3.53.4 /usr/local/lib/libsqlite3.so.0 && \
+          ln -sf libsqlite3.so.3.53.4 /usr/local/lib/libsqlite3.so && \
+          printf '/usr/local/lib\n' > /etc/ld.so.conf.d/000-sqlite-fixed.conf && \
+          ldconfig
       RUN useradd -u 10000 -m -d /opt/data hermes
       COPY --chmod=0755 --from=gosu_source /gosu /usr/local/bin/
       COPY --chmod=0755 --from=uv_source /usr/local/bin/uv /usr/local/bin/uvx /usr/local/bin/
@@ -239,8 +265,9 @@ in {
           npm cache clean --force
       RUN chown -R hermes:hermes /opt/hermes
       USER hermes
-      ENV UV_PYTHON_INSTALL_DIR=/opt/hermes/.uv-python
-      RUN uv venv && uv pip install --no-cache-dir -e ".[all,messaging,exa,documents,otlp]"
+      RUN uv venv --python /usr/bin/python3 && \
+          uv pip install --no-cache-dir -e ".[all,messaging,exa,documents,otlp]" && \
+          /opt/hermes/.venv/bin/python3 -c "import sqlite3, sys; v = sqlite3.sqlite_version_info; sys.exit(f'SQLite {sqlite3.sqlite_version} < 3.51.3') if v < (3, 51, 3) else print('SQLite OK:', sqlite3.sqlite_version)"
       ENV HERMES_HOME=/opt/data
       ENV PATH="/opt/hermes/.venv/bin:''${PATH}"
       ENV SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt
@@ -364,7 +391,7 @@ in {
       IMAGE_TAG="hermes-agent:local"
       REV="${hermesRev}"
       REV_FILE="/var/lib/hermes-agent/.hermes-rev"
-      DOCKERFILE_VERSION="7"
+      DOCKERFILE_VERSION="8"
       BUILD_KEY="$REV:$DOCKERFILE_VERSION"
 
       # Check if we have an image built for the current build key
