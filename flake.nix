@@ -410,8 +410,8 @@
               # Use the DTFCompat cargo (102) here, never the store's _101
               # variant: _101 replaces Cargos_01 and would drop
               # Cargos_AMCIndustry.
-              "zzz_AMC_Missile_v0.1.3_0.7.20_SERVER_101_P" = true;
-              "zzz_AMC_MissileCargo_v0.1.3_0.7.20_DTFCompat_102_P" = true;
+              "zzz_AMC_Missile_v0.1.4_0.7.20_SERVER_101_P" = true;
+              "zzz_AMC_MissileCargo_v0.1.4_0.7.20_DTFCompat_102_P" = true;
             };
             engineIni = ''
               mh.maxCombinedVehicleLength=20000
@@ -1343,8 +1343,8 @@
                   # zzz_AMC_* sorts after Schedule_I_v*, so a composite that
                   # did not name Cargos_ScheduleI would drop them silently.
                   # Do not swap in the store's _101_P here.
-                  "zzz_AMC_Missile_v0.1.3_0.7.20_SERVER_101_P" = true;
-                  "zzz_AMC_MissileCargo_v0.1.3_0.7.20_DTFCompat_102_P" = true;
+                  "zzz_AMC_Missile_v0.1.4_0.7.20_SERVER_101_P" = true;
+                  "zzz_AMC_MissileCargo_v0.1.4_0.7.20_DTFCompat_102_P" = true;
                   # C1 Shuto loop dedicated-server pak (WindowsServer cook of the
                   # C1 project, 61,986,235 B, sha256 ed3fcfd5a8d20546d8a412dd8521
                   # 8226ac812c9bb0ac9393fd713903075d83f6). Render assets stripped,
