@@ -6,7 +6,7 @@
   # Pinned upstream git revision for reproducible builds.
   # Update this string and re-deploy to build a new Hermes image.
   # Use a branch name (e.g. "main") or a commit hash.
-  hermesRev = "v2026.9.24";
+  hermesRev = "v0.23.6";
 
   # ── GitHub App (asean-coding-agent[bot]) ────────────────────────────
   # Reused from the opencode agent. Gives Hermes push access + `gh` (PRs,
@@ -161,8 +161,9 @@ in {
             REV_FILE="/var/lib/hermes-agent/.hermes-rev"
             IMAGE_TAG="hermes-agent:local"
             # Bump this when the Dockerfile.slim changes force a rebuild
-            # even if the upstream rev hasn't changed. (4 = node 26 stage, no apt nodejs)
-            DOCKERFILE_VERSION="4"
+            # even if the upstream rev hasn't changed.
+            # (5 = v0.23.6 slim: no root npm install, install stamp baked)
+            DOCKERFILE_VERSION="5"
             BUILD_KEY="$REV:$DOCKERFILE_VERSION"
 
             # Check if we already have an image built for this rev+dockerfile combo
@@ -188,6 +189,15 @@ in {
               git clone https://github.com/NousResearch/hermes-agent.git "$WORK/hermes"
               git -C "$WORK/hermes" checkout "$REV"
             fi
+
+            # .dockerignore excludes .git, so bake the provenance stamp into
+            # the build context. COPY . puts it at /opt/hermes/install-stamp.json
+            # for `hermes --version` / version_info (requires_hermes needs it).
+            echo "[hermes-image-build] Writing install stamp..."
+            (cd "$WORK/hermes" && python3 scripts/write_install_stamp.py \
+              --output install-stamp.json \
+              --base-version 0.23.6 --distance 0 \
+              --source docker --distribution docker --update-mechanism external)
 
             # Cap journal size (journald itself enforces SystemMaxUse; this
             # just trims early to reclaim space at build time).
@@ -221,13 +231,15 @@ in {
           ln -sf /usr/local/lib/node_modules/npm/bin/npx-cli.js /usr/local/bin/npx
       COPY . /opt/hermes
       WORKDIR /opt/hermes
-      RUN npm install --prefer-offline --no-audit && \
-          cd /opt/hermes/scripts/whatsapp-bridge && \
-          npm install --prefer-offline --no-audit && \
+      # Root package.json's preinstall hook rejects npm (pnpm ^12 required),
+      # so only install the standalone whatsapp-bridge, which has its own
+      # lockfile and no preinstall hook.
+      RUN cd /opt/hermes/scripts/whatsapp-bridge && \
+          npm ci --no-audit --fetch-retries=5 && \
           npm cache clean --force
       RUN chown -R hermes:hermes /opt/hermes
       USER hermes
-      RUN uv venv && uv pip install --no-cache-dir -e ".[all]"
+      RUN uv venv && uv pip install --no-cache-dir -e ".[all,messaging,exa,documents,otlp]"
       ENV HERMES_HOME=/opt/data
       ENV PATH="/opt/hermes/.venv/bin:''${PATH}"
       VOLUME [ "/opt/data" ]
@@ -348,7 +360,7 @@ in {
       IMAGE_TAG="hermes-agent:local"
       REV="${hermesRev}"
       REV_FILE="/var/lib/hermes-agent/.hermes-rev"
-      DOCKERFILE_VERSION="4"
+      DOCKERFILE_VERSION="5"
       BUILD_KEY="$REV:$DOCKERFILE_VERSION"
 
       # Check if we have an image built for the current build key
