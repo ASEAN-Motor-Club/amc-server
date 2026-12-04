@@ -162,8 +162,8 @@ in {
             IMAGE_TAG="hermes-agent:local"
             # Bump this when the Dockerfile.slim changes force a rebuild
             # even if the upstream rev hasn't changed.
-            # (6 = v0.23.6 slim: UV_PYTHON_INSTALL_DIR outside /opt/data volume)
-            DOCKERFILE_VERSION="6"
+            # (7 = v0.23.6 slim: install ca-certificates + SSL env defaults)
+            DOCKERFILE_VERSION="7"
             BUILD_KEY="$REV:$DOCKERFILE_VERSION"
 
             # Check if we already have an image built for this rev+dockerfile combo
@@ -216,7 +216,7 @@ in {
       ENV PLAYWRIGHT_BROWSERS_PATH=/opt/hermes/.playwright
       RUN apt-get update && \
           apt-get install -y --no-install-recommends \
-              build-essential curl python3 ripgrep ffmpeg gcc python3-dev libffi-dev procps git openssh-client tini \
+              build-essential ca-certificates curl python3 ripgrep ffmpeg gcc python3-dev libffi-dev procps git openssh-client tini \
               libnss3 libnspr4 libcups2 libatk1.0-0 libatk-bridge2.0-0 libatspi2.0-0 \
               libxcomposite1 libxdamage1 libxtst6 libxrandr2 libgbm1 libdrm2 libxkbcommon0 \
               libasound2t64 libpango-1.0-0 libcairo2 && \
@@ -243,6 +243,9 @@ in {
       RUN uv venv && uv pip install --no-cache-dir -e ".[all,messaging,exa,documents,otlp]"
       ENV HERMES_HOME=/opt/data
       ENV PATH="/opt/hermes/.venv/bin:''${PATH}"
+      ENV SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt
+      ENV NIX_SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt
+      ENV GIT_SSL_CAINFO=/etc/ssl/certs/ca-certificates.crt
       VOLUME [ "/opt/data" ]
       ENTRYPOINT [ "/usr/bin/tini", "-g", "--" ]
       SLIM
@@ -361,7 +364,7 @@ in {
       IMAGE_TAG="hermes-agent:local"
       REV="${hermesRev}"
       REV_FILE="/var/lib/hermes-agent/.hermes-rev"
-      DOCKERFILE_VERSION="6"
+      DOCKERFILE_VERSION="7"
       BUILD_KEY="$REV:$DOCKERFILE_VERSION"
 
       # Check if we have an image built for the current build key
