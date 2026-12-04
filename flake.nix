@@ -1319,6 +1319,11 @@
                   # /var/lib/mod-releases/mods/ on amc-peripheral.
                   # C1 Shuto paks are 0.7.19 cooks — OFF for the 0.7.20 test.
                   zzz_AMC_C1_Server_P = false;
+                  # AMC Missile v0.1.0 (0.7.20, non-Dev release build 36383e9):
+                  # 3 production buildings (Launch Complex, Assembly Plant,
+                  # Centrifuge) + 3 cargos (Missile, Dump UraniumOre, EnrichedUranium).
+                  "zzz_AMC_Missile_v0.1.0_0.7.20_SERVER_101_P" = true;
+                  "zzz_AMC_MissileCargo_v0.1.0_0.7.20_DTFCompat_101_P" = true;
                 };
                 engineIni = ''
                   mh.maxCombinedVehicleLength=4000
