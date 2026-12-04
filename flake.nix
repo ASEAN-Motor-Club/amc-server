@@ -397,6 +397,21 @@
               "AAAA_DataTableFramework_99_P" = true;
               "zzzzz_AMC_Industry_v0.5.0_0.7.20_DTFCompat_100_P" = true;
               "zzzzz_AMC_Pyramid_v0.9.2_0.7.20_SERVER_100_P" = true;
+              # AMC Missiles v0.1.0 (2026-12-04): three constructible plants
+              # (Launch Complex / Missile Assembly / Uranium Enrichment) plus
+              # the uranium-ore -> enriched-uranium -> missile cargo chain.
+              #   SERVER_101_P  12,474,816 B-ish, sha256 ed5ccdca…5435
+              #   CARGO_102_P    1.9 MB,        sha256 2f086c64…999d
+              # Patch numbers 101/102 outrank the framework's _99_P and the
+              # Industry/Pyramid _100_P, so OUR Items/Buildings/Cargos
+              # composites win on this host. Both composites list the
+              # Industry + Maja/SlideZone/ProxyTech + Schedule_I child tables
+              # (verified from the shipped paks), so no other mod loses rows.
+              # Use the DTFCompat cargo (102) here, never the store's _101
+              # variant: _101 replaces Cargos_01 and would drop
+              # Cargos_AMCIndustry.
+              "zzz_AMC_Missile_v0.1.0_0.7.20_SERVER_101_P" = true;
+              "zzz_AMC_MissileCargo_v0.1.0_0.7.20_DTFCompat_102_P" = true;
             };
             engineIni = ''
               mh.maxCombinedVehicleLength=20000
