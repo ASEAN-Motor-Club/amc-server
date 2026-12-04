@@ -488,6 +488,17 @@ in {
             autoindex on;
           '';
         };
+        # Clean, stable URL for mod documentation pages. Pages live next to the
+        # release files in /var/lib/mod-releases/mods/, so /mods/<page> serves
+        # the same document as /releases/mods/<page>. Uses `root` (not `alias`)
+        # because nginx's try_files is unreliable inside an alias location.
+        "/mods/" = {
+          root = "/var/lib/mod-releases";
+          tryFiles = "$uri $uri.html $uri/index.html =404";
+          extraConfig = ''
+            add_header Cache-Control "no-cache, no-store, max-age=0, must-revalidate";
+          '';
+        };
         "/api" = {
           proxyPass = "http://asean-mt-server:9000/api";
         };
