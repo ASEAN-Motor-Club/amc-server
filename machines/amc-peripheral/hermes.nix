@@ -379,6 +379,18 @@ in {
     ];
   };
 
+  # ── Host-pressure protection ────────────────────────────────────────
+  # This host has 4 cores, no swap, and runs two Motor Town game servers, the
+  # workshop snapshot renderer and CI nix builds (loadavg 25+, PSI some ~74%).
+  # Without a floor, the agent container is the cheapest OOM victim and its
+  # gateway event loop gets starved until the liveness watchdog exits 75.
+  # MemoryMin keeps a small amount unreclaimable; CPUWeight makes the scheduler
+  # prefer it over batch work so housekeeping/cron keep dispatching.
+  systemd.services.podman-hermes-agent.serviceConfig = {
+    MemoryMin = "768M";
+    CPUWeight = 200;
+  };
+
   # ── Prevent deploys from restarting the container ───────────────────
   # The hermes container holds active sessions and worktrees. Restarting it
   # on every deploy kills sessions and loses uncommitted work.
@@ -623,6 +635,22 @@ in {
       echo "[hermes-ensure-whisper] Installing faster-whisper..."
       ${pkgs.podman}/bin/podman exec hermes-agent /usr/local/bin/uv pip install --python /opt/hermes/.venv/bin/python faster-whisper 2>&1 | tail -3
       echo "[hermes-ensure-whisper] faster-whisper installed"
+    '')
+
+    # croniter is required to compute next-run times for cron-syntax schedules
+    # ("45 1 * * *", "*/10 * * * *"). It is not a dependency of the shipped
+    # image, and without it every cron-syntax job silently goes to state=error
+    # with next_run_at=null — the jobs stop firing with no visible failure.
+    (pkgs.writeShellScript "hermes-ensure-croniter" ''
+      set -euo pipefail
+      sleep 5
+      if ${pkgs.podman}/bin/podman exec hermes-agent /opt/hermes/.venv/bin/python -c "import croniter" 2>/dev/null; then
+        echo "[hermes-ensure-croniter] croniter already installed"
+        exit 0
+      fi
+      echo "[hermes-ensure-croniter] Installing croniter..."
+      ${pkgs.podman}/bin/podman exec hermes-agent /usr/local/bin/uv pip install --python /opt/hermes/.venv/bin/python croniter 2>&1 | tail -3
+      ${pkgs.podman}/bin/podman exec hermes-agent /opt/hermes/.venv/bin/python -c "import croniter; print('[hermes-ensure-croniter] OK')"
     '')
 
     (pkgs.writeShellScript "hermes-env-sync" ''
