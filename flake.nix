@@ -333,6 +333,18 @@
               interval = "*:0"; # hourly fallback only; deploy is the primary trigger
             };
           };
+          # Memory backstop (added after the 2026-12-05 incident: a staging
+          # instance of this same unit ran up to 28.5 GB anon RSS and triggered
+          # a HOST-WIDE OOM that killed the game server and took amc-bot + the
+          # wiki down with it). Steady state on this server is 8-10 GB, so
+          # MemoryHigh sits well above normal (soft limit: reclaim + throttle)
+          # and MemoryMax kills THIS cgroup alone if it ever runs away, instead
+          # of letting the kernel pick victims across the whole host.
+          systemd.services.motortown-server.serviceConfig = {
+            MemoryHigh = "12G";
+            MemoryMax = "18G";
+          };
+
           services.motortown-server = {
             enable = true;
             enableMods = true;
@@ -1423,10 +1435,22 @@
                 };
               };
 
+              # Memory backstop for the staging Jeju instance. This is the unit
+              # that ballooned to 28.5 GB on 2026-12-05 and took the whole host
+              # into a global OOM (amc-bot SIGABRT, wiki php children killed,
+              # the agent container died and was restarted by systemd).
+              # Steady state is 9-10 GB; MemoryHigh forces reclaim first,
+              # MemoryMax kills this cgroup alone instead of the host.
+              systemd.services.motortown-server.serviceConfig = {
+                MemoryHigh = "12G";
+                MemoryMax = "16G";
+              };
+
               # Same deal for the Shuto full-map instance.
               systemd.services.motortown-server-shuto.serviceConfig = {
                 Nice = lib.mkForce 10;
                 MemoryHigh = "6G";
+                MemoryMax = "8G";
               };
 
               # Use default CPUAffinity from motortown-server.nix ("0 1 2 3")
