@@ -771,6 +771,7 @@
                   UPDATE_MOTORTOWN_SCRIPT = "${updateScript}/bin/update-motortown";
                   PARTY_BONUS_ENABLED = "1";
                   WEBHOOK_SSE_ENABLED = "1";
+                  RADIO_API_URL = "https://radio.aseanmotorclub.com";
                   DISCORD_CRIMINAL_STATS_CHANNEL_ID = "1486645816042061864";
                   DISCORD_COP_STATS_CHANNEL_ID = "1486645931595272222";
                   DISCORD_BEAMMP_STATUS_CHANNEL_ID = "1504133800425291930";
