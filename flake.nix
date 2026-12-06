@@ -424,6 +424,14 @@
               # Cargos_AMCIndustry.
               "zzz_AMC_Missile_v0.1.4_0.7.20_SERVER_101_P" = true;
               "zzz_AMC_MissileCargo_v0.1.4_0.7.20_DTFCompat_102_P" = true;
+              # Overseas Import cars (11 vehicles, 0.7.20): child-only server
+              # pak (228 records, 71,000,655 B, sha256 040efe5c…42d2e, V11+Zlib).
+              # Textures, .ubulk, Catalogs, DriveGameModeBP, and DealerComponent
+              # records are stripped; DTF (_99_P) registers Slot01..11 in
+              # Vehicles/VehicleParts/Decals and AMC backend spawns dealerships
+              # via UE4SS POST /dealers/spawn. Zero record overlap with DTF or
+              # any other active prod pak.
+              "zzz_OverseasImport_Server_v1_P" = true;
             };
             engineIni = ''
               mh.maxCombinedVehicleLength=20000
@@ -1357,6 +1365,10 @@
                   # Do not swap in the store's _101_P here.
                   "zzz_AMC_Missile_v0.1.4_0.7.20_SERVER_101_P" = true;
                   "zzz_AMC_MissileCargo_v0.1.4_0.7.20_DTFCompat_102_P" = true;
+                  # DataTableFramework + Overseas Import cars (0.7.20): aligns
+                  # staging with prod and replaces the ephemeral runtime drop-in.
+                  "AAAA_DataTableFramework_99_P" = true;
+                  "zzz_OverseasImport_Server_v1_P" = true;
                   # C1 Shuto loop dedicated-server pak (WindowsServer cook of the
                   # C1 project, 61,986,235 B, sha256 ed3fcfd5a8d20546d8a412dd8521
                   # 8226ac812c9bb0ac9393fd713903075d83f6). Render assets stripped,
