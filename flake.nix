@@ -431,7 +431,7 @@
               # Vehicles/VehicleParts/Decals and AMC backend spawns dealerships
               # via UE4SS POST /dealers/spawn. Zero record overlap with DTF or
               # any other active prod pak.
-              "zzz_OverseasImport_Server_v1_P" = true;
+              "zzz_OverseasImport_Server_v2_P" = true;
             };
             engineIni = ''
               mh.maxCombinedVehicleLength=20000
@@ -1368,7 +1368,7 @@
                   # DataTableFramework + Overseas Import cars (0.7.20): aligns
                   # staging with prod and replaces the ephemeral runtime drop-in.
                   "AAAA_DataTableFramework_99_P" = true;
-                  "zzz_OverseasImport_Server_v1_P" = true;
+                  "zzz_OverseasImport_Server_v2_P" = true;
                   # C1 Shuto loop dedicated-server pak (WindowsServer cook of the
                   # C1 project, 61,986,235 B, sha256 ed3fcfd5a8d20546d8a412dd8521
                   # 8226ac812c9bb0ac9393fd713903075d83f6). Render assets stripped,
