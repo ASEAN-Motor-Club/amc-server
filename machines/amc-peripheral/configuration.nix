@@ -422,6 +422,19 @@ in {
             add_header Cache-Control "no-cache, no-store, max-age=0, must-revalidate";
           '';
         };
+        # --- Cathe0n Overseas Imports showcase --------------------------
+        # Served from /var/lib/mod-releases/cathe0n-overseas-imports/,
+        # outside the amc-web rsync --delete web root.
+        "= /cathe0n-overseas-imports" = {
+          return = "301 /cathe0n-overseas-imports/";
+        };
+        "/cathe0n-overseas-imports/" = {
+          root = "/var/lib/mod-releases";
+          tryFiles = "$uri $uri/index.html =404";
+          extraConfig = ''
+            add_header Cache-Control "no-cache, no-store, max-age=0, must-revalidate";
+          '';
+        };
         "/map_tiles/shuto/" = {
           root = "/var/www/shuto";
           extraConfig = ''
