@@ -39,11 +39,11 @@
         "uv2nix": "uv2nix"
       },
       "locked": {
-        "lastModified": 1796591280,
-        "narHash": "sha256-+i/Hiw328kUYeX3xxVxjjS8vnOY/+b1PS+MaG6QkjqM=",
+        "lastModified": 1796595949,
+        "narHash": "sha256-OvZd4CNLrkIzjvqeRtVf3LZZNMaWpddCdGafrk4BRs8=",
         "owner": "ASEAN-Motor-Club",
         "repo": "amc-backend",
-        "rev": "b4fd9c8c6a73199bd86a737fedf233938cfc53c0",
+        "rev": "794b3c2de10152e4438c704eb490ee46e0e3bf08",
         "type": "github"
       },
       "original": {
