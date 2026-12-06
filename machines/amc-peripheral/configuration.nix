@@ -1704,6 +1704,11 @@ in {
   services.nginx.virtualHosts."dashboard.aseanmotorclub.com" = {
     enableACME = true;
     forceSSL = true;
+    extraConfig = ''
+      add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+      add_header X-Content-Type-Options "nosniff" always;
+      add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+    '';
     locations."/" = {
       proxyPass = "http://127.0.0.1:7011";
       extraConfig = ''
@@ -1717,6 +1722,39 @@ in {
       extraConfig = ''
         access_log off;
         client_max_body_size 8k;
+      '';
+    };
+    # SSE stream for dashboard live chat — disable buffering/compression
+    # and hold the connection open for up to 24h.
+    locations."/chat/stream" = {
+      proxyPass = "http://127.0.0.1:7011";
+      extraConfig = ''
+        proxy_http_version 1.1;
+        proxy_buffering off;
+        proxy_cache off;
+        gzip off;
+        proxy_read_timeout 86400s;
+        proxy_send_timeout 86400s;
+        add_header X-Accel-Buffering no;
+        # Repeat server-level security headers because add_header in a location
+        # drops all parent add_header directives in nginx.
+        add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+        add_header X-Content-Type-Options "nosniff" always;
+        add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+      '';
+    };
+    # Content-addressed SvelteKit assets — cache hard for 1 year.
+    locations."/_app/immutable/" = {
+      proxyPass = "http://127.0.0.1:7011";
+      extraConfig = ''
+        expires 1y;
+        add_header Cache-Control "public, max-age=31536000, immutable";
+        # Repeat server-level security headers because add_header in a location
+        # drops all parent add_header directives in nginx.
+        add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+        add_header X-Content-Type-Options "nosniff" always;
+        add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+        access_log off;
       '';
     };
   };
