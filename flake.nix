@@ -1148,6 +1148,22 @@
                       SlideZone_Attachments_P = true;
                       ProxyTech_RepairKit_P = true;
                       "zzzzSlideZone_ProxyTech_Compat_7.20_P" = true;
+                      # Cathe0n's Overseas Imports (11 JDM/classic cars, 0.7.20).
+                      # Server-side pak only: vanilla client paks carry the meshes.
+                      #   228 records, 71,000,664 B,
+                      #   sha256 5044ca0cf217a85378396d7f3f71d06971daf8414d38f84c441e356e7263363e
+                      # NPCSpawnPrabability=0 on all 11 VehicleRows, so the AI
+                      # traffic spawner never picks them up. Staged in the shuto
+                      # .mod-cache and the release store.
+                      # Zero path overlap with the four paks above (checked with
+                      # repak list): all Overseas paths are its own vehicle dirs
+                      # (/Game/{ToyotaMRS,RX7,HondaNSX,...}) plus
+                      # ReservedRegistration/Slots/Slot01..11, so no load-order
+                      # composite conflict.
+                      # Note: this instance has no amc-backend, so the Overseas
+                      # dealership pads are NOT spawned at boot; spawn them via
+                      # POST :5012/dealers/spawn if the cars must be buyable.
+                      "zzz_OverseasImport_Server_v2_P" = true;
                     };
                     # AI traffic tuning. Production (asean-mt-server) and the
                     # C1 instance both set these; the Shuto test instance ran
