@@ -39,11 +39,11 @@
         "uv2nix": "uv2nix"
       },
       "locked": {
-        "lastModified": 1796658737,
-        "narHash": "sha256-YrkXk2o1QzObNadNRnvYTJCy+pdMMDgUiBv48YoPako=",
+        "lastModified": 1796660109,
+        "narHash": "sha256-zC8Flj4xcPQB6SosA3cEAjc9HBnT6ggFDYPl0RDgVV8=",
         "owner": "ASEAN-Motor-Club",
         "repo": "amc-backend",
-        "rev": "8697f69d9b23d7ae25a42ae80748e29d61521ef7",
+        "rev": "cf0d623b4db5b37a987684417c851508d5b8c170",
         "type": "github"
       },
       "original": {
@@ -65,11 +65,11 @@
         "uv2nix": "uv2nix_2"
       },
       "locked": {
-        "lastModified": 1796658742,
-        "narHash": "sha256-z6XehxncLRvRzZQc8CSQyShorQnSyk4sxzeEFqbnLFQ=",
+        "lastModified": 1796660115,
+        "narHash": "sha256-Qb+E0rQX9DaxgyU7OLGaaGWR0MiQ30tvpOg4N1kBtoM=",
         "owner": "ASEAN-Motor-Club",
         "repo": "amc-peripheral",
-        "rev": "989eb8d1b581ccbd25f01e26e58e63a5be55da1b",
+        "rev": "73c0f121800331e6f25a234ba57303953874230e",
         "type": "github"
       },
       "original": {
