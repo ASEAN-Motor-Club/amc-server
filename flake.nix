@@ -409,27 +409,17 @@
               "AAAA_DataTableFramework_99_P" = true;
               "zzzzz_AMC_Industry_v0.5.0_0.7.20_DTFCompat_100_P" = true;
               "zzzzz_AMC_Pyramid_v0.9.2_0.7.20_SERVER_100_P" = true;
-              # AMC Missiles v0.1.6 (2026-12-06): three constructible plants
+              # AMC Missiles v0.1.7 (2026-12-07): three constructible plants
               # (Launch Complex / Missile Assembly / Uranium Enrichment) plus
               # the uranium-ore -> enriched-uranium -> missile cargo chain.
-              # Since v0.1.5 the mod ships CHILD TABLES ONLY, so it carries no
-              # Cargos/Buildings/Items composite itself. The declarative hub
-              # pak appended below owns those three composites: it is built
-              # from the DataTableFramework (_99_P) assets and appends the AMC
-              # child tables, then wins on patch priority 999. Hub children
-              # were verified to be a strict superset of the DTF, Industry,
-              # Pyramid, SlideZone/ProxyTech-compat and old v0.1.4 composite
-              # lists, so no other mod loses rows.
-              #   SERVER_P   11,932,331 B  sha256 3b029fc8…f98372ac4e
-              #   CARGO_P     1,856,608 B  sha256 7d10ee45…a8ae6dab2
+              # Clears passive_supplies on all converter DPs and assigns unique
+              # non-zero CDO DeliveryPointGuids. Pairs with MTDediMod server-v0.44.8
+              # (BuildingDPGuid) for unique per-building-instance GUIDs at runtime.
+              #   SERVER_P   11,932,513 B  sha256 e6c98f71…0e0a9
+              #   CARGO_P     1,856,712 B  sha256 10809eca…87e5
               #   hub _999_P    577,801 B  sha256 b7428ff4…c34ae9b69b3
-              # This replaces the v0.1.4 SERVER_101_P + CARGO_102_P pair; both
-              # are dropped here so the pre-start stops copying them into
-              # Content/Paks at the next boot. The hub entry is mandatory:
-              # without it nothing registers Items_AMCMissile,
-              # Buildings_AMCMissile or Cargos_AMCMissile.
-              "zzz_AMC_Missile_v0.1.6_0.7.20_SERVER_P" = true;
-              "zzz_AMC_MissileCargo_v0.1.6_0.7.20_P" = true;
+              "zzz_AMC_Missile_v0.1.7_0.7.20_SERVER_P" = true;
+              "zzz_AMC_MissileCargo_v0.1.7_0.7.20_P" = true;
               "zzzz_AMC_Composites_v0.1.0_0.7.20_999_P" = true;
               # Overseas Import cars (11 vehicles, 0.7.20): child-only server
               # pak (228 records, 71,000,655 B, sha256 040efe5c…42d2e, V11+Zlib).
