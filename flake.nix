@@ -941,6 +941,7 @@
             ({
               config,
               pkgs,
+              lib,
               ...
             }: {
               age.secrets.peripheral-bots = {
@@ -1033,6 +1034,18 @@
                   environmentFile = config.age.secrets.dashboard-sso.path;
                   publicUrl = "https://dashboard.aseanmotorclub.com";
                 };
+              };
+
+              # Workshop snapshot renderer: off. When the remote GPU renderer
+              # is unreachable the worker falls back to a local headless
+              # Chromium (SwiftShader) that holds a core for as long as it is
+              # rendering, competing with the staging Motor Town dedi for the
+              # 0-3 CPU set. The unit definition stays in amc-peripheral, so
+              # re-enabling is flipping these two lines back.
+              systemd.services.amc-workshop-snapshots = {
+                enable = false;
+                # Drop the [Install] section so a switch also stops the unit.
+                wantedBy = lib.mkForce [];
               };
 
               # Manager-level CPU reservation: everything on the host
