@@ -371,7 +371,9 @@ in {
     cmd = ["hermes" "gateway" "run"];
 
     extraOptions = [
+      "--cgroup-parent=hermes.slice"
       "--memory=8g"
+      "--memory-swap=8g"
       "--cpus=4"
       "--network=host"
       "--workdir=/opt/data"
@@ -380,15 +382,21 @@ in {
   };
 
   # ── Host-pressure protection ────────────────────────────────────────
-  # This host has 4 cores, no swap, and runs two Motor Town game servers, the
-  # workshop snapshot renderer and CI nix builds (loadavg 25+, PSI some ~74%).
-  # Without a floor, the agent container is the cheapest OOM victim and its
-  # gateway event loop gets starved until the liveness watchdog exits 75.
-  # MemoryMin keeps a small amount unreclaimable; CPUWeight makes the scheduler
-  # prefer it over batch work so housekeeping/cron keep dispatching.
-  systemd.services.podman-hermes-agent.serviceConfig = {
-    MemoryMin = "768M";
-    CPUWeight = 200;
+  # This host has 4 cores and runs two Motor Town game servers and CI/bot
+  # workloads. Podman places the container payload in machine.slice/libpod-*.scope
+  # rather than podman-hermes-agent.service's cgroup (which only holds conmon),
+  # so setting resource limits on podman-hermes-agent.service doesn't protect
+  # Hermes itself. Using --cgroup-parent=hermes.slice puts the container's scope
+  # under hermes.slice so CPUWeight, IOWeight, MemoryMin (propagated via cgroup
+  # v2 memory_recursiveprot), and MemorySwapMax=0 actually apply to Hermes.
+  systemd.slices.hermes = {
+    description = "Hermes Agent Container Slice";
+    sliceConfig = {
+      CPUWeight = 300;
+      IOWeight = 200;
+      MemoryMin = "1G";
+      MemorySwapMax = 0;
+    };
   };
 
   # ── Prevent deploys from restarting the container ───────────────────
