@@ -1701,6 +1701,7 @@ in {
   # rsyncs --delete into that root and deletes separately managed trees.
   # Port 7010 is held by amc-bridge on this host, so the dashboard gets 7011.
   services.amc-peripheral.dashboard.port = 7011;
+  systemd.services.amc-dashboard-web.environment.PUBLIC_API_BASE = "http://asean-mt-server:9000/api";
   services.nginx.virtualHosts."dashboard.aseanmotorclub.com" = {
     enableACME = true;
     forceSSL = true;
