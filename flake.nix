@@ -1286,6 +1286,10 @@
                   WEBHOOK_SERVER_API_URL = "http://localhost:5000";
                   MOD_MANAGEMENT_API_URL = "http://localhost:5000";
                   PARTY_BONUS_ENABLED = "1";
+                  # Bank heist: staging only. Prod leaves this unset, so the
+                  # commands there answer "test server only" and the proximity
+                  # cron is never scheduled.
+                  HEIST_ENABLED = "1";
                   WEBHOOK_SSE_ENABLED = "1";
                   CHAT_VIA_WEBHOOK = "1";
                   CACHE_KEY_PREFIX = "test_";
