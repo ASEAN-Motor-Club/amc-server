@@ -429,6 +429,14 @@
               # via UE4SS POST /dealers/spawn. Zero record overlap with DTF or
               # any other active prod pak.
               "zzz_OverseasImport_Server_v2_P" = true;
+              # AMC Crawl Region Proto v0.1.0 (0.7.20): 500m x 500m alpine boulder
+              # chute & gorge (+98.68 m peak, 1,944 granite boulders, 60 pine trees)
+              # packaged as an MTBuilding actor (AMC_CrawlRegion_Proto_C,
+              # bAlwaysRelevant) for SpawnActor placement. Universal client+server
+              # pak (5 records, 12,298,867 B, V11+Zlib, sha256 99816a52…879f);
+              # zero DataTables, zero DeliveryPoints, zero path overlap with active
+              # prod paks.
+              "zzz_AMC_CrawlRegion_Proto_v0.1.0_0.7.20_P" = true;
             };
             engineIni = ''
               mh.maxCombinedVehicleLength=20000
