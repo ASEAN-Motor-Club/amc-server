@@ -40,7 +40,7 @@
       },
       "locked": {
         "lastModified": 1796798886,
-        "narHash": "sha256-G1VTf+7acSJ4s/ri3wpZSNEeftEkTACf3SR3ip9ljlNA=",
+        "narHash": "sha256-G1VTf+7acSJ4s/ri3wpZSNEftEkTACf3SR3ip9ljlNA=",
         "owner": "ASEAN-Motor-Club",
         "repo": "amc-backend",
         "rev": "c3b2622bb4da7165931f0551b417e5d314338630",
