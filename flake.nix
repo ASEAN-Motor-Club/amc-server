@@ -1151,22 +1151,27 @@
                       SlideZone_Attachments_P = true;
                       ProxyTech_RepairKit_P = true;
                       "zzzzSlideZone_ProxyTech_Compat_7.20_P" = true;
-                      # Cathe0n's Overseas Imports (11 JDM/classic cars, 0.7.20).
-                      # Server-side pak only: vanilla client paks carry the meshes.
-                      #   228 records, 71,000,664 B,
-                      #   sha256 5044ca0cf217a85378396d7f3f71d06971daf8414d38f84c441e356e7263363e
-                      # NPCSpawnPrabability=0 on all 11 VehicleRows, so the AI
-                      # traffic spawner never picks them up. Staged in the shuto
-                      # .mod-cache and the release store.
+                      # Cathe0n's Overseas Imports (13 vehicles incl. Mercedes-Benz
+                      # 500E W124 + Toyota AE86, 0.7.20) — v5 build, NOT the old
+                      # v2 pak. Server pak: Cathe0n's shipped OverseasImport_v5_P.
+                      #   387 records, 77,107,749 B,
+                      #   sha256 aafb8fe638c9f3f5207fe2e73704b4e1e78fb39731aec119717b6fc4a583a297
+                      # Replaces zzz_OverseasImport_Server_v2_P (228 records,
+                      # 71,000,664 B) which only shipped the original 11 cars.
+                      # v5 adds the Mercedes 500E + AE86 slots, the RX-7
+                      # dashboard nudge, and RearLSD wiring (LSDSlotName /
+                      # LSDSlotIndex=2) on the 500E and AE86 blueprints.
+                      # Staged in the shuto .mod-cache and served from
+                      # /var/lib/mod-releases/mods/zzz_OverseasImport_Server_v5_P.pak.
                       # Zero path overlap with the four paks above (checked with
                       # repak list): all Overseas paths are its own vehicle dirs
                       # (/Game/{ToyotaMRS,RX7,HondaNSX,...}) plus
-                      # ReservedRegistration/Slots/Slot01..11, so no load-order
+                      # ReservedRegistration/Slots/Slot01..12+14, so no load-order
                       # composite conflict.
                       # Note: this instance has no amc-backend, so the Overseas
                       # dealership pads are NOT spawned at boot; spawn them via
                       # POST :5012/dealers/spawn if the cars must be buyable.
-                      "zzz_OverseasImport_Server_v2_P" = true;
+                      "zzz_OverseasImport_Server_v5_P" = true;
                     };
                     # AI traffic tuning. Production (asean-mt-server) and the
                     # C1 instance both set these; the Shuto test instance ran
