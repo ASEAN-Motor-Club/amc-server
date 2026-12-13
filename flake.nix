@@ -421,14 +421,25 @@
               "zzz_AMC_Missile_v0.1.7_0.7.20_SERVER_P" = true;
               "zzz_AMC_MissileCargo_v0.1.7_0.7.20_P" = true;
               "zzzz_AMC_Composites_v0.1.0_0.7.20_999_P" = true;
-              # Overseas Import cars (11 vehicles, 0.7.20): child-only server
-              # pak (228 records, 71,000,655 B, sha256 040efe5c…42d2e, V11+Zlib).
-              # Textures, .ubulk, Catalogs, DriveGameModeBP, and DealerComponent
-              # records are stripped; DTF (_99_P) registers Slot01..11 in
-              # Vehicles/VehicleParts/Decals and AMC backend spawns dealerships
-              # via UE4SS POST /dealers/spawn. Zero record overlap with DTF or
-              # any other active prod pak.
-              "zzz_OverseasImport_Server_v2_P" = true;
+              # Overseas Import cars (13 vehicles incl. Mercedes 500E + Toyota AE86,
+              # 0.7.20) — v5 build. Full pak, not the 228-record stripped build
+              # this instance used to run.
+              #   387 records, 77,107,746 B,
+              #   sha256 a56b2c8cc46893cf7192f1c6c3a5e225efd46ec81c624ac7755af9c3ee0f197e
+              # NPCSpawnPrabability = 0 on every SlotNN VehicleRow (Cathe0n turned
+              # NPC spawning off outright — NPC cars were hitting invisible
+              # collision). The previous build had it = 1.
+              # Textures and ReservedRegistration/Catalogs ARE included here, unlike
+              # the stripped v2 pak: the mod's Catalogs copy loses the UE patch
+              # contest to zzzz_AMC_Composites (sorts later), and the rows reach the
+              # game through DTF's DataAsset/Vehicles composite, which references
+              # ReservedRegistration/Slots/Slot01..Slot20. No GameMode override in
+              # this pak (that lives in the compat pak, which is not enabled here).
+              # Zero record overlap with DTF or any other active prod pak.
+              # Staged in /var/lib/motortown-server/.mod-cache/paks/ under both the
+              # v5 and the legacy v2 filename, so the next boot carries the new
+              # bytes whichever name this pin carries.
+              "zzz_OverseasImport_Server_v5_P" = true;
             };
             engineIni = ''
               mh.maxCombinedVehicleLength=20000
@@ -1168,8 +1179,13 @@
                       # Cathe0n's Overseas Imports (13 vehicles incl. Mercedes-Benz
                       # 500E W124 + Toyota AE86, 0.7.20) — v5 build, NOT the old
                       # v2 pak. Server pak: Cathe0n's shipped OverseasImport_v5_P.
-                      #   387 records, 77,107,749 B,
-                      #   sha256 aafb8fe638c9f3f5207fe2e73704b4e1e78fb39731aec119717b6fc4a583a297
+                      #   387 records, 77,107,746 B,
+                      #   sha256 a56b2c8cc46893cf7192f1c6c3a5e225efd46ec81c624ac7755af9c3ee0f197e
+                      # NPCSpawnPrabability = 0 on every SlotNN VehicleRow: NPC
+                      # spawning is off because NPC cars were hitting invisible
+                      # collision in the C1 map. The earlier 500E/AE86 build
+                      # (aafb8fe6, 77,107,749 B) had it = 1 and is kept in the
+                      # instance's .mod-cache/rollback.
                       # Replaces zzz_OverseasImport_Server_v2_P (228 records,
                       # 71,000,664 B) which only shipped the original 11 cars.
                       # v5 adds the Mercedes 500E + AE86 slots, the RX-7
