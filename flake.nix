@@ -422,24 +422,27 @@
               "zzz_AMC_MissileCargo_v0.1.7_0.7.20_P" = true;
               "zzzz_AMC_Composites_v0.1.0_0.7.20_999_P" = true;
               # Overseas Import cars (13 vehicles incl. Mercedes 500E + Toyota AE86,
-              # 0.7.20) — v5 build. Full pak, not the 228-record stripped build
-              # this instance used to run.
-              #   387 records, 77,107,746 B,
-              #   sha256 a56b2c8cc46893cf7192f1c6c3a5e225efd46ec81c624ac7755af9c3ee0f197e
-              # NPCSpawnPrabability = 0 on every SlotNN VehicleRow (Cathe0n turned
-              # NPC spawning off outright — NPC cars were hitting invisible
-              # collision). The previous build had it = 1.
-              # Textures and ReservedRegistration/Catalogs ARE included here, unlike
-              # the stripped v2 pak: the mod's Catalogs copy loses the UE patch
-              # contest to zzzz_AMC_Composites (sorts later), and the rows reach the
-              # game through DTF's DataAsset/Vehicles composite, which references
-              # ReservedRegistration/Slots/Slot01..Slot20. No GameMode override in
-              # this pak (that lives in the compat pak, which is not enabled here).
-              # Zero record overlap with DTF or any other active prod pak.
-              # Staged in /var/lib/motortown-server/.mod-cache/paks/ under both the
-              # v5 and the legacy v2 filename, so the next boot carries the new
-              # bytes whichever name this pin carries.
-              "zzz_OverseasImport_Server_v5_P" = true;
+              # 0.7.20) — v5 build, STRIPPED for the server the same way the old
+              # v2 pak was: textures + .ubulk, ReservedRegistration/Catalogs and
+              # every SlotNN DealerComponent removed.
+              #   292 records (was 387 full), 75,697,727 B,
+              #   sha256 838d9d1ff4c134c459ab5c8980e833f5d1bc8f37505054f9a4cb5195ac89bca7
+              # Built from Cathe0n's OverseasImport_v5_P (387 records,
+              # 77,107,746 B, sha256 a56b2c8c…, 0.7.20) by dropping exactly the
+              # four groups the v2 build dropped — nothing else touched:
+              #   63 texture files (44 under /Textures/ + 19 .ubulk)
+              #    6 ReservedRegistration/Catalogs
+              #   26 SlotNN DealerComponent (13 slots x uasset+uexp)
+              # DTF (_99_P) is what registers Slot01..20 into Vehicles/
+              # VehicleParts/Decals, and AMC spawns dealerships via UE4SS
+              # POST /dealers/spawn, so none of the removed records are needed
+              # server-side. No GameMode override in this pak.
+              # NPCSpawnPrabability = 0 on every SlotNN VehicleRow: NPC spawning
+              # is off because NPC cars were hitting invisible collision.
+              # Staged at /var/lib/motortown-server/.mod-cache/paks/ (owner
+              # steam:modders) and published at
+              # /releases/mods/zzz_OverseasImport_Server_v5_stripped_P.pak.
+              "zzz_OverseasImport_Server_v5_stripped_P" = true;
             };
             engineIni = ''
               mh.maxCombinedVehicleLength=20000
