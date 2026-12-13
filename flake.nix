@@ -1151,6 +1151,20 @@
                       SlideZone_Attachments_P = true;
                       ProxyTech_RepairKit_P = true;
                       "zzzzSlideZone_ProxyTech_Compat_7.20_P" = true;
+                      # DataTableFramework — REQUIRED by the Overseas pak below.
+                      # The mod delivers its vehicle rows as child tables under
+                      # ReservedRegistration/Slots/SlotNN/{DT_Vehicles,DT_VehicleParts,
+                      # DT_Decals}. Nothing in this instance registers those children:
+                      # the C1 map pak carries zero ReservedRegistration entries, so the
+                      # only thing that references Slot01..Slot20 is this pak's merged
+                      # DataAsset/Vehicles/Vehicles composite. Without it the game never
+                      # learns Toyota_AE86 / Mercedes_500E / the other 11 keys — dealer
+                      # pads can be spawned as actors but nothing is buyable and nothing
+                      # can be spawned (no client request reaches the server at all).
+                      #   36 records, 1,743,834 B,
+                      #   sha256 a89a3a7e6175412befaf3b5b0aa2c201e03d295d44e79d672c02fc95ac5961bc
+                      # Same pak the staging test instance runs.
+                      AAAA_DataTableFramework_99_P = true;
                       # Cathe0n's Overseas Imports (13 vehicles incl. Mercedes-Benz
                       # 500E W124 + Toyota AE86, 0.7.20) — v5 build, NOT the old
                       # v2 pak. Server pak: Cathe0n's shipped OverseasImport_v5_P.
