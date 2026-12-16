@@ -198,6 +198,10 @@
           extraConfig = ''
             add_header 'Access-Control-Allow-Origin' '*' always;
             add_header 'Access-Control-Allow-Methods' 'POST, PUT, DELETE, GET, PATCH, OPTIONS' always;
+            # House viewer GLBs are geometry + JSON (textures are external WebP), so gzip cuts them
+            # to ~31% on the wire. A location-level gzip_types replaces the http-level MIME list,
+            # so keep application/json (API responses) in it.
+            gzip_types application/json model/gltf-binary;
           '';
         };
         "/login/token" = {
