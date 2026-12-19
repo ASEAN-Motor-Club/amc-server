@@ -1536,6 +1536,138 @@
                   };
                 };
               };
+
+              # Public api/server edge on amc-peripheral. Both hostnames terminate
+              # here on this host's static public IP and reach the production
+              # backend over the tailnet (100.127.35.95), so asean-mt-server no
+              # longer needs its own public/static IP. Locations mirror the origin
+              # vhosts in machines/asean-mt-server/configuration.nix and the
+              # api.aseanmotorclub.com vhost in this flake.
+              services.nginx.virtualHosts."api.aseanmotorclub.com" = {
+                enableACME = true;
+                forceSSL = true;
+                locations = {
+                  "/" = {
+                    proxyPass = "http://100.127.35.95:9000/api/";
+                    recommendedProxySettings = true;
+                    extraConfig = ''
+                      add_header 'Access-Control-Allow-Origin' '*' always;
+                      add_header 'Access-Control-Allow-Methods' 'POST, PUT, DELETE, GET, PATCH, OPTIONS' always;
+                    '';
+                  };
+                  "/api" = {
+                    proxyPass = "http://100.127.35.95:9000";
+                    recommendedProxySettings = true;
+                    extraConfig = ''
+                      add_header 'Access-Control-Allow-Origin' '*' always;
+                      add_header 'Access-Control-Allow-Methods' 'POST, PUT, DELETE, GET, PATCH, OPTIONS' always;
+                    '';
+                  };
+                  "/admin" = {
+                    proxyPass = "http://100.127.35.95:9000";
+                    recommendedProxySettings = true;
+                  };
+                  "/static/" = let
+                    inherit (amc-backend.packages.${pkgs.system}) staticRoot;
+                  in {
+                    alias = "${staticRoot}/";
+                  };
+                  # DokuWiki OAuth endpoints
+                  "/o/" = {
+                    proxyPass = "http://100.127.35.95:9000";
+                    recommendedProxySettings = true;
+                  };
+                };
+              };
+
+              services.nginx.virtualHosts."server.aseanmotorclub.com" = {
+                enableACME = true;
+                forceSSL = true;
+                locations = {
+                  "/api/player_positions/" = {
+                    proxyPass = "http://100.127.35.95:9000/api/player_positions/";
+                    recommendedProxySettings = true;
+                    extraConfig = ''
+                      proxy_buffering off;
+                      add_header 'Access-Control-Allow-Origin' '*' always;
+                      add_header 'Access-Control-Allow-Methods' 'POST, PUT, DELETE, GET, PATCH, OPTIONS' always;
+                    '';
+                  };
+                  "/api/player_count/" = {
+                    proxyPass = "http://100.127.35.95:9000/api/player_count/";
+                    recommendedProxySettings = true;
+                    extraConfig = ''
+                      proxy_buffering off;
+                      add_header 'Access-Control-Allow-Origin' '*' always;
+                      add_header 'Access-Control-Allow-Methods' 'GET, OPTIONS' always;
+                    '';
+                  };
+                  "/api/player_positions_b" = {
+                    proxyPass = "http://100.127.35.95:9000/api/player_positions_b";
+                    recommendedProxySettings = true;
+                    extraConfig = ''
+                      proxy_http_version 1.1;
+                      proxy_set_header Upgrade $http_upgrade;
+                      proxy_set_header Connection "upgrade";
+                      add_header 'Access-Control-Allow-Origin' '*' always;
+                    '';
+                  };
+                  "/api" = {
+                    proxyPass = "http://100.127.35.95:9000/api";
+                    recommendedProxySettings = true;
+                    extraConfig = ''
+                      add_header 'Access-Control-Allow-Origin' '*' always;
+                      add_header 'Access-Control-Allow-Methods' 'POST, PUT, DELETE, GET, PATCH, OPTIONS' always;
+                      # House viewer GLBs are geometry + JSON (textures are external WebP), so gzip cuts them
+                      # to ~31% on the wire. A location-level gzip_types replaces the http-level MIME list,
+                      # so keep application/json (API responses) in it.
+                      gzip_types application/json model/gltf-binary;
+                    '';
+                  };
+                  "/login/token" = {
+                    proxyPass = "http://100.127.35.95:9000/login/token";
+                    extraConfig = ''
+                      add_header 'Access-Control-Allow-Origin' '*' always;
+                      add_header 'Access-Control-Allow-Methods' 'POST, PUT, DELETE, GET, PATCH, OPTIONS' always;
+                    '';
+                  };
+                  "/docs" = {
+                    proxyPass = "http://100.127.35.95:8002/docs";
+                    extraConfig = ''
+                      add_header 'Access-Control-Allow-Origin' '*' always;
+                      add_header 'Access-Control-Allow-Methods' 'POST, PUT, DELETE, GET, PATCH, OPTIONS' always;
+                    '';
+                  };
+                  "/openapi.json" = {
+                    proxyPass = "http://100.127.35.95:8002/openapi.json";
+                    extraConfig = ''
+                      add_header 'Access-Control-Allow-Origin' '*' always;
+                      add_header 'Access-Control-Allow-Methods' 'POST, PUT, DELETE, GET, PATCH, OPTIONS' always;
+                    '';
+                  };
+                  "/eco" = {
+                    proxyPass = "http://100.127.35.95:3001";
+                  };
+                  # Error-report HTML lives on the prod host's disk; fetch it back
+                  # through the origin nginx vhost over the tailnet.
+                  "/errors/" = {
+                    proxyPass = "https://100.127.35.95/errors/";
+                    extraConfig = ''
+                      proxy_ssl_server_name on;
+                      proxy_ssl_name server.aseanmotorclub.com;
+                      proxy_set_header Host server.aseanmotorclub.com;
+                      autoindex off;
+                    '';
+                  };
+                  "/" = {
+                    root = "/srv/www";
+                    extraConfig = ''
+                      add_header 'Access-Control-Allow-Origin' '*' always;
+                      add_header 'Access-Control-Allow-Methods' 'POST, PUT, DELETE, GET, PATCH, OPTIONS' always;
+                    '';
+                  };
+                };
+              };
             })
           ];
         };
