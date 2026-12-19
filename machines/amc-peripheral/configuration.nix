@@ -501,14 +501,16 @@ in {
             autoindex on;
           '';
         };
+        # Pin the tailnet IP literal — asean-mt-server has no guaranteed
+        # MagicDNS or public address once its static IP is removed.
         "/api" = {
-          proxyPass = "http://asean-mt-server:9000/api";
+          proxyPass = "http://100.127.35.95:9000/api";
         };
         "/admin" = {
-          proxyPass = "http://asean-mt-server:9000/admin";
+          proxyPass = "http://100.127.35.95:9000/admin";
         };
         "/login/token" = {
-          proxyPass = "http://asean-mt-server:9000/login/token";
+          proxyPass = "http://100.127.35.95:9000/login/token";
         };
         "/stream" = {
           proxyPass = "http://127.0.0.1:8000/stream";
@@ -1701,7 +1703,7 @@ in {
   # rsyncs --delete into that root and deletes separately managed trees.
   # Port 7010 is held by amc-bridge on this host, so the dashboard gets 7011.
   services.amc-peripheral.dashboard.port = 7011;
-  systemd.services.amc-dashboard-web.environment.PUBLIC_API_BASE = "http://asean-mt-server:9000/api";
+  systemd.services.amc-dashboard-web.environment.PUBLIC_API_BASE = "http://100.127.35.95:9000/api";
   services.nginx.virtualHosts."dashboard.aseanmotorclub.com" = {
     enableACME = true;
     forceSSL = true;
