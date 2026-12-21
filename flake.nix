@@ -745,6 +745,10 @@
                   "www.aseanmotorclub.com"
                   "admin.aseanmotorclub.com"
                   "asean-mt-server"
+                  # Tailnet IP of asean-mt-server: internal callers on
+                  # amc-peripheral (bots SSE, dashboard, proxy) address it
+                  # directly. Only reachable inside the tailnet, never public.
+                  "100.127.35.95"
                 ];
                 environmentFile = config.age.secrets.backend.path;
                 environment = {
