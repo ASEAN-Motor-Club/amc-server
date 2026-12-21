@@ -13,7 +13,17 @@
 #   - live 2 s NIC tx/rx KB/s, UDP pps, NIC drops, and TX KB/s per player
 #   - player locations & 100 m clustering from :5001/players
 #   - active Valve SDR relay IPs from /proc/net/nf_conntrack + 3-ping RTT/loss
-#   - recent TickProfiler lines from UE4SS.log + recent wan-probe.log lines
+#   - parsed [TickProfiler] 300-tick windows (worst frame in the last ~90 s)
+#   - recent wan-probe.log lines
+#
+# Independent of drop clusters it also watches every [TickProfiler] 300-tick
+# window (UE4SS "300 ticks:" line, one per ~5 s) and writes ONE
+# `=== TICK_HITCH <start>..<end>` line per episode when the server's worst frame
+# in a window reaches TICK_STALL_MS, with window count and peak max/avg frame.
+# The game's own fps reaches the outside world only as a 5-minute instantaneous
+# [Heartbeat] sample, so a 30 s frame-cost episode (avg 12-16 ms, single frames
+# 200-300 ms) is invisible without this; the HangWatchdog threshold is 5000 ms
+# and never fires on it either.
 #
 # STRICTLY READ-ONLY: never signals, kills, or modifies the game server.
 {
@@ -37,6 +47,7 @@
       import subprocess
       import time
       import urllib.request
+      from collections import deque
       from datetime import datetime, timedelta, timezone
 
       SRV_LOG = ${builtins.toJSON cfg.serverLog}
@@ -51,13 +62,40 @@
       RESTART_SUPPRESS_S = 30.0
       MAX_LOG_BYTES = 10 * 1024 * 1024
 
+      # Tick-cost watch. The server's own fps is only sampled every 5 minutes by
+      # the game's [Heartbeat] line, so a 30 s frame-cost episode is invisible to
+      # it. UE4SS's [TickProfiler] emits a 300-tick window (~5 s) with avg/max
+      # frame cost; that is the real fps record and it is what this watches.
+      # Threshold is on a single window's WORST frame: a window average alone is
+      # not a defect signal (a busy hour legitimately runs avg ~16 ms with
+      # max <50 ms), whereas a frame over 150 ms is rare — 7 windows in ~40 h.
+      TICK_STALL_MS = 150.0
+      TICK_WINDOW_HISTORY = 18  # ~90 s of 5 s windows, kept for snapshots
+      TICK_POLL_INTERVAL_S = 2.0
+      TICK_TAIL_BYTES = 256 * 1024
+
       LOGOUT_RE = re.compile(
           r"Player Logout:\s+(.+?)\s+\((\d+)\)\s+stallMs=(\d+)\s+replFail=(\d+)"
       )
       CONNTRACK_DST_RE = re.compile(r"dst=([0-9]+\.[0-9]+\.[0-9]+\.[0-9]+)")
       CONNTRACK_DPORT_RE = re.compile(r"dport=(\d+)")
+      TICK_RE = re.compile(
+          r"\[TickProfiler\]\s+300 ticks: avg=([0-9.]+)ms max=([0-9.]+)ms over_33ms=(\d+)"
+      )
+      TICK_TS_RE = re.compile(r"^\[(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2}:\d{2})")
 
       running = True
+      tick_offset = None
+      tick_inode = None
+      tick_history = deque(maxlen=TICK_WINDOW_HISTORY)
+      hitch = {
+          "start": None,
+          "last": None,
+          "windows": 0,
+          "peak_max": 0.0,
+          "peak_avg": 0.0,
+          "worst_over33": 0,
+      }
 
       def _stop(_signum, _frame):
           global running
@@ -220,6 +258,122 @@
           except OSError:
               return ["(unreadable: {})".format(path)]
 
+      def tick_timestamp(line):
+          m = TICK_TS_RE.match(line)
+          if not m:
+              return "?"
+          return m.group(1) + "T" + m.group(2) + "Z"
+
+      def parse_tick_window(line):
+          m = TICK_RE.search(line)
+          if not m:
+              return None
+          try:
+              return (tick_timestamp(line), float(m.group(1)), float(m.group(2)), int(m.group(3)))
+          except ValueError:
+              return None
+
+      def close_hitch():
+          append_block([
+              "=== TICK_HITCH {}..{} windows={} peak_max={:.1f}ms peak_avg={:.1f}ms "
+              "worst_over_33ms={} threshold_max>={:.0f}ms".format(
+                  hitch["start"],
+                  hitch["last"],
+                  hitch["windows"],
+                  hitch["peak_max"],
+                  hitch["peak_avg"],
+                  hitch["worst_over33"],
+                  TICK_STALL_MS,
+              )
+          ])
+          hitch.update(
+              start=None, last=None, windows=0, peak_max=0.0, peak_avg=0.0, worst_over33=0
+          )
+
+      def note_tick_window(window):
+          ts, avg, worst, over33 = window
+          if worst < TICK_STALL_MS:
+              if hitch["start"] is not None:
+                  close_hitch()
+              return
+          if hitch["start"] is None:
+              hitch["start"] = ts
+              hitch["windows"] = 1
+              hitch["peak_max"] = worst
+              hitch["peak_avg"] = avg
+              hitch["worst_over33"] = over33
+          else:
+              hitch["windows"] += 1
+              hitch["peak_max"] = max(hitch["peak_max"], worst)
+              hitch["peak_avg"] = max(hitch["peak_avg"], avg)
+              hitch["worst_over33"] = max(hitch["worst_over33"], over33)
+          hitch["last"] = ts
+
+      def poll_tick_windows():
+          """Read newly appended [TickProfiler] windows out of UE4SS.log.
+
+          On first attach (and after the log rotates) the recent tail is
+          backfilled into the history WITHOUT alerting, so a probe restart can
+          never replay an old episode into the journal.
+          """
+          global tick_offset, tick_inode
+          try:
+              st = os.stat(UE4SS_LOG)
+          except OSError:
+              return
+          backfill = (
+              tick_offset is None
+              or st.st_ino != tick_inode
+              or st.st_size < tick_offset
+          )
+          if backfill:
+              tick_inode = st.st_ino
+              tick_offset = max(0, st.st_size - TICK_TAIL_BYTES)
+              tick_history.clear()
+          if st.st_size <= tick_offset:
+              return
+          try:
+              with open(UE4SS_LOG, "rb") as fh:
+                  fh.seek(tick_offset)
+                  raw = fh.read(1024 * 1024)
+          except OSError:
+              return
+          # Byte offsets: only consume whole lines, leave a trailing partial for
+          # the next poll so a mid-write read cannot corrupt a window.
+          cut = raw.rfind(b"\n")
+          if cut < 0:
+              return
+          tick_offset += cut + 1
+          for line in raw[: cut + 1].decode("utf-8", "replace").splitlines():
+              window = parse_tick_window(line)
+              if window is None:
+                  continue
+              tick_history.append(window)
+              if not backfill:
+                  note_tick_window(window)
+
+      def tick_summary_lines(limit=3):
+          if not tick_history:
+              return ["  (no parsed tick windows)"]
+          out = []
+          worst = max(tick_history, key=lambda w: w[2])
+          out.append(
+              "  worst_in_window avg={:.1f}ms max={:.1f}ms over_33ms={} at {}".format(
+                  worst[1], worst[2], worst[3], worst[0]
+              )
+          )
+          if hitch["start"] is not None:
+              out.append(
+                  "  OPEN_TICK_HITCH {}..{} windows={} peak_max={:.1f}ms".format(
+                      hitch["start"], hitch["last"], hitch["windows"], hitch["peak_max"]
+                  )
+              )
+          for ts, avg, mx, over33 in list(tick_history)[-limit:]:
+              out.append(
+                  "  {} avg={:.1f}ms max={:.1f}ms over_33ms={}".format(ts, avg, mx, over33)
+              )
+          return out
+
       def classify(events):
           max_stall = max(e[2] for e in events)
           if max_stall >= 5000:
@@ -272,9 +426,8 @@
           else:
               lines.append("  (none found in nf_conntrack)")
 
-          lines.append("### recent TickProfiler")
-          for ln in tail_matching(UE4SS_LOG, "[TickProfiler]", 3):
-              lines.append("  " + ln)
+          lines.append("### tick windows (last {} x 5s, worst first)".format(TICK_WINDOW_HISTORY))
+          lines.extend(tick_summary_lines())
 
           lines.append("### recent wan-probe")
           for ln in tail_matching(WAN_LOG, None, 3):
@@ -288,8 +441,14 @@
           recent_drops = []
           last_snapshot = 0.0
           suppress_until = 0.0
+          next_tick_poll = 0.0
 
           while running:
+              loop_now = time.time()
+              if loop_now >= next_tick_poll:
+                  next_tick_poll = loop_now + TICK_POLL_INTERVAL_S
+                  poll_tick_windows()
+
               try:
                   st = os.stat(SRV_LOG)
               except OSError:
