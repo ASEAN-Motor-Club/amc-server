@@ -421,14 +421,28 @@
               "zzz_AMC_Missile_v0.1.7_0.7.20_SERVER_P" = true;
               "zzz_AMC_MissileCargo_v0.1.7_0.7.20_P" = true;
               "zzzz_AMC_Composites_v0.1.0_0.7.20_999_P" = true;
-              # Overseas Import cars (11 vehicles, 0.7.20): child-only server
-              # pak (228 records, 71,000,655 B, sha256 040efe5c…42d2e, V11+Zlib).
-              # Textures, .ubulk, Catalogs, DriveGameModeBP, and DealerComponent
-              # records are stripped; DTF (_99_P) registers Slot01..11 in
-              # Vehicles/VehicleParts/Decals and AMC backend spawns dealerships
-              # via UE4SS POST /dealers/spawn. Zero record overlap with DTF or
-              # any other active prod pak.
-              "zzz_OverseasImport_Server_v2_P" = true;
+              # Overseas Import cars (13 vehicles incl. Mercedes 500E + Toyota AE86,
+              # 0.7.20) — v5 build, STRIPPED for the server the same way the old
+              # v2 pak was: textures + .ubulk, ReservedRegistration/Catalogs and
+              # every SlotNN DealerComponent removed.
+              #   292 records (was 387 full), 75,697,727 B,
+              #   sha256 838d9d1ff4c134c459ab5c8980e833f5d1bc8f37505054f9a4cb5195ac89bca7
+              # Built from Cathe0n's OverseasImport_v5_P (387 records,
+              # 77,107,746 B, sha256 a56b2c8c…, 0.7.20) by dropping exactly the
+              # four groups the v2 build dropped — nothing else touched:
+              #   63 texture files (44 under /Textures/ + 19 .ubulk)
+              #    6 ReservedRegistration/Catalogs
+              #   26 SlotNN DealerComponent (13 slots x uasset+uexp)
+              # DTF (_99_P) is what registers Slot01..20 into Vehicles/
+              # VehicleParts/Decals, and AMC spawns dealerships via UE4SS
+              # POST /dealers/spawn, so none of the removed records are needed
+              # server-side. No GameMode override in this pak.
+              # NPCSpawnPrabability = 0 on every SlotNN VehicleRow: NPC spawning
+              # is off because NPC cars were hitting invisible collision.
+              # Staged at /var/lib/motortown-server/.mod-cache/paks/ (owner
+              # steam:modders) and published at
+              # /releases/mods/zzz_OverseasImport_Server_v5_stripped_P.pak.
+              "zzz_OverseasImport_Server_v5_stripped_P" = true;
             };
             engineIni = ''
               mh.maxCombinedVehicleLength=20000
@@ -1158,22 +1172,46 @@
                       SlideZone_Attachments_P = true;
                       ProxyTech_RepairKit_P = true;
                       "zzzzSlideZone_ProxyTech_Compat_7.20_P" = true;
-                      # Cathe0n's Overseas Imports (11 JDM/classic cars, 0.7.20).
-                      # Server-side pak only: vanilla client paks carry the meshes.
-                      #   228 records, 71,000,664 B,
-                      #   sha256 5044ca0cf217a85378396d7f3f71d06971daf8414d38f84c441e356e7263363e
-                      # NPCSpawnPrabability=0 on all 11 VehicleRows, so the AI
-                      # traffic spawner never picks them up. Staged in the shuto
-                      # .mod-cache and the release store.
+                      # DataTableFramework — REQUIRED by the Overseas pak below.
+                      # The mod delivers its vehicle rows as child tables under
+                      # ReservedRegistration/Slots/SlotNN/{DT_Vehicles,DT_VehicleParts,
+                      # DT_Decals}. Nothing in this instance registers those children:
+                      # the C1 map pak carries zero ReservedRegistration entries, so the
+                      # only thing that references Slot01..Slot20 is this pak's merged
+                      # DataAsset/Vehicles/Vehicles composite. Without it the game never
+                      # learns Toyota_AE86 / Mercedes_500E / the other 11 keys — dealer
+                      # pads can be spawned as actors but nothing is buyable and nothing
+                      # can be spawned (no client request reaches the server at all).
+                      #   36 records, 1,743,834 B,
+                      #   sha256 a89a3a7e6175412befaf3b5b0aa2c201e03d295d44e79d672c02fc95ac5961bc
+                      # Same pak the staging test instance runs.
+                      AAAA_DataTableFramework_99_P = true;
+                      # Cathe0n's Overseas Imports (13 vehicles incl. Mercedes-Benz
+                      # 500E W124 + Toyota AE86, 0.7.20) — v5 build, NOT the old
+                      # v2 pak. Server pak: Cathe0n's shipped OverseasImport_v5_P.
+                      #   387 records, 77,107,746 B,
+                      #   sha256 a56b2c8cc46893cf7192f1c6c3a5e225efd46ec81c624ac7755af9c3ee0f197e
+                      # NPCSpawnPrabability = 0 on every SlotNN VehicleRow: NPC
+                      # spawning is off because NPC cars were hitting invisible
+                      # collision in the C1 map. The earlier 500E/AE86 build
+                      # (aafb8fe6, 77,107,749 B) had it = 1 and is kept in the
+                      # instance's .mod-cache/rollback.
+                      # Replaces zzz_OverseasImport_Server_v2_P (228 records,
+                      # 71,000,664 B) which only shipped the original 11 cars.
+                      # v5 adds the Mercedes 500E + AE86 slots, the RX-7
+                      # dashboard nudge, and RearLSD wiring (LSDSlotName /
+                      # LSDSlotIndex=2) on the 500E and AE86 blueprints.
+                      # Staged in the shuto .mod-cache and served from
+                      # /var/lib/mod-releases/mods/zzz_OverseasImport_Server_v5_P.pak.
                       # Zero path overlap with the four paks above (checked with
                       # repak list): all Overseas paths are its own vehicle dirs
                       # (/Game/{ToyotaMRS,RX7,HondaNSX,...}) plus
-                      # ReservedRegistration/Slots/Slot01..11, so no load-order
+                      # ReservedRegistration/Slots/Slot01..12+14, so no load-order
                       # composite conflict.
                       # Note: this instance has no amc-backend, so the Overseas
                       # dealership pads are NOT spawned at boot; spawn them via
                       # POST :5012/dealers/spawn if the cars must be buyable.
-                      "zzz_OverseasImport_Server_v2_P" = true;
+                      "zzz_OverseasImport_Server_v5_P" = true;
                     };
                     # AI traffic tuning. Production (asean-mt-server) and the
                     # C1 instance both set these; the Shuto test instance ran
