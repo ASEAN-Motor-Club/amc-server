@@ -246,6 +246,14 @@
     };
   };
 
+  # Cap the systemd journal. Was uncapped here: journald's default cap is 10%
+  # of the root FS (~45G) — a log storm can fill the disk through the journal
+  # alone. Same cap as amc-peripheral.
+  services.journald.extraConfig = ''
+    SystemMaxUse=2G
+    MaxRetentionSec=30day
+  '';
+
   # Rotate syslog's /var/log/messages and /var/log/warn. On this host they were
   # never rotated — /var/log/messages reached 26G since Jul 2025 and syslog spam
   # from a retry-looping service was actively growing it during the Aug 2026
