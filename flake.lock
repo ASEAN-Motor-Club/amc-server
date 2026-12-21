@@ -108,11 +108,11 @@
       },
       "locked": {
         "allRefs": true,
-        "lastModified": 1793443436,
-        "narHash": "sha256-FHfOJlfcs9JVwDO5q4A8RicgxYFB49X/u0QFsxQK1Bw=",
+        "lastModified": 1797834990,
+        "narHash": "sha256-6RCotFoDsxXJfHfJ0Ro4AhfZOniuFYelNLYC3a2DQqY=",
         "ref": "refs/heads/main",
-        "rev": "237ae66430d382c42a06a52da1fa94dffe74d2fb",
-        "revCount": 15,
+        "rev": "081f1ece281f79c74016958d46228a069ebb5c68",
+        "revCount": 17,
         "type": "git",
         "url": "https://github.com/ASEAN-Motor-Club/beammp-server-flake.git"
       },
