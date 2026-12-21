@@ -736,6 +736,9 @@
               # --- amc-backend service (production) ---
               services.amc-backend = {
                 enable = true;
+                # Daily 04:15 +07 surgical prune of /var/lib/amc/error-reports
+                # (plan #835; command amc-backend #511; timer module #512).
+                errorReportPrune.enable = true;
                 port = 9000;
                 allowedHosts = [
                   "api.aseanmotorclub.com"
