@@ -363,6 +363,15 @@
             #modVersion = "server-v0.40.0-rc8";
             modVersion = (import ./mod-versions.nix).main;
             enableExternalMods = {
+              # 0.7.21 update (2026-12-22): ALL external paks disabled until a
+              # 0.7.21 build exists for each. Every enabled key below is a 0.7.20
+              # pak; a version-mismatched pak crash-loops a 0.7.21 boot. Only
+              # Maja's Detail Works V4.3 has a 7.21 server pak on Nexus so far
+              # (Trailer Works V8.2, SlideZone, ProxyTech, DataTableFramework
+              # 1.06 are still 0.7.20-only; the AMC paks below need a rebuild
+              # against the 0.7.21 pak). Re-enable each key only after its
+              # 0.7.21 pak is staged + boot-tested; comments below are the
+              # 0.7.20 reference set.
               # 0.7.20 (dedi build 26722073). Mods with 0.7.20 paks:
               #   Maja's Detail Works V4 (DEDI SERVER ONLY, uploaded 2026-11-13)
               #   Maja's Trailer Works V8.1 (Nexus mod 13, 2026-11-19): one
@@ -390,12 +399,12 @@
               # crash-loops the server at boot (status=3/NOTIMPLEMENTED).
               # Trailer Works needs mh.maxCombinedVehicleLength; already set
               # to 20000 under [ConsoleVariables] in engineIni below (200 m).
-              "MajasDetailWorksV4-7.20-SERVER_P" = true;
-              "Schedule_I_v0.7.9_0.7.20_SERVER_P" = false;
-              "MajasMnTrailerworksV8.1-7.20_P" = true;
-              SlideZone_Attachments_P = true;
-              ProxyTech_RepairKit_P = true;
-              "zzzzSlideZone_ProxyTech_Compat_7.20_P" = true;
+              # "MajasDetailWorksV4-7.20-SERVER_P" = true;
+              # "Schedule_I_v0.7.9_0.7.20_SERVER_P" = false;
+              # "MajasMnTrailerworksV8.1-7.20_P" = true;
+              # SlideZone_Attachments_P = true;
+              # ProxyTech_RepairKit_P = true;
+              # "zzzzSlideZone_ProxyTech_Compat_7.20_P" = true;
               # DTF industry/pyramid set for 0.7.20: DataTableFramework +
               # AMC Industry v0.5.0 (DTFCompat) + Pyramid v0.9.2 SERVER.
               # The DTF-based Items.uasset already includes
@@ -406,9 +415,9 @@
               # zzzzSlideZone_ProxyTech_Compat_7.20_P by UE patch priority,
               # making this composite the winner without disabling any
               # existing mod entry.
-              "AAAA_DataTableFramework_99_P" = true;
-              "zzzzz_AMC_Industry_v0.5.0_0.7.20_DTFCompat_100_P" = true;
-              "zzzzz_AMC_Pyramid_v0.9.2_0.7.20_SERVER_100_P" = true;
+              # "AAAA_DataTableFramework_99_P" = true;
+              # "zzzzz_AMC_Industry_v0.5.0_0.7.20_DTFCompat_100_P" = true;
+              # "zzzzz_AMC_Pyramid_v0.9.2_0.7.20_SERVER_100_P" = true;
               # AMC Missiles v0.1.7 (2026-12-07): three constructible plants
               # (Launch Complex / Missile Assembly / Uranium Enrichment) plus
               # the uranium-ore -> enriched-uranium -> missile cargo chain.
@@ -418,9 +427,9 @@
               #   SERVER_P   11,932,513 B  sha256 e6c98f71…0e0a9
               #   CARGO_P     1,856,712 B  sha256 10809eca…87e5
               #   hub _999_P    577,801 B  sha256 b7428ff4…c34ae9b69b3
-              "zzz_AMC_Missile_v0.1.7_0.7.20_SERVER_P" = true;
-              "zzz_AMC_MissileCargo_v0.1.7_0.7.20_P" = true;
-              "zzzz_AMC_Composites_v0.1.0_0.7.20_999_P" = true;
+              # "zzz_AMC_Missile_v0.1.7_0.7.20_SERVER_P" = true;
+              # "zzz_AMC_MissileCargo_v0.1.7_0.7.20_P" = true;
+              # "zzzz_AMC_Composites_v0.1.0_0.7.20_999_P" = true;
               # Overseas Import cars (11 vehicles, 0.7.20): child-only server
               # pak (228 records, 71,000,655 B, sha256 040efe5c…42d2e, V11+Zlib).
               # Textures, .ubulk, Catalogs, DriveGameModeBP, and DealerComponent
@@ -428,7 +437,7 @@
               # Vehicles/VehicleParts/Decals and AMC backend spawns dealerships
               # via UE4SS POST /dealers/spawn. Zero record overlap with DTF or
               # any other active prod pak.
-              "zzz_OverseasImport_Server_v2_P" = true;
+              # "zzz_OverseasImport_Server_v2_P" = true;
             };
             engineIni = ''
               mh.maxCombinedVehicleLength=20000
