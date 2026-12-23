@@ -1327,11 +1327,21 @@
                 enableMods = true;
                 maxFps = 30;
                 restartSchedule = "3000-01-01 00:00:00";
-                betaBranch = "beta";
-                # 0.7.20 schedule-i test: default Jeju map, no C1 (the C1 paks
-                # are still 0.7.19 cooks; a mismatched pak crash-loops boot).
+                # 0.7.21 testbed: the 0.7.21 dedi build (buildid 27589519)
+                # lives on the hidden `test` branch, same as prod. `beta`
+                # lags the hotfix and a config-absent start would reinstall
+                # the 0.7.20 build.
+                betaBranch = "test";
+                # 0.7.21 testbed: Jeju map, vanilla pak set. Every 0.7.20
+                # external pak crash-loops a 0.7.21 boot
+                # (status=3/NOTIMPLEMENTED); pins are off until rebuilt.
                 modVersion = (import ./mod-versions.nix).staging;
                 enableExternalMods = {
+                  # 0.7.21 update (2026-12-23): ALL external paks disabled on
+                  # staging. Every key that was enabled was a 0.7.20 pak, and
+                  # a version-mismatched pak crash-loops a 0.7.21 boot. This
+                  # instance is the 0.7.21 mod testbed: re-enable a key only
+                  # after its 0.7.21 pak is staged + boot-tested here.
                   CarPartsImport_P = false;
                   MoneyRun_P = false;
                   qxZap_CranyUnlocked_P = false;
@@ -1387,13 +1397,13 @@
                   # STAGING IS THE 0.7.20 TEST: only this pak is enabled; the
                   # 7.19 paks below stay OFF because a mismatched version
                   # crash-loops the server at boot (status=3/NOTIMPLEMENTED).
-                  "Schedule_I_v0.7.9_0.7.20_SERVER_P" = true;
+                  # "Schedule_I_v0.7.9_0.7.20_SERVER_P" = true;
                   # MoreAttachments 1.6 (qxZap, workshop 2026-11-18) — testing
                   # alongside schedule-i on 0.7.20: 19,420,899 B, V8B pak,
                   # 860 asset pairs. Ships its own DataAsset/Items/Items table
                   # and needs the DataTable Framework; verify it does not
                   # clobber 0.7.20 vanilla rows.
-                  qxZap_satigt3_MoreAttachments_P = true;
+                  # qxZap_satigt3_MoreAttachments_P = true;
                   # AMC Missiles v0.1.0 (0.7.20 test build): 3 constructible
                   # buildings (Launch Complex / Missile Assembly Plant /
                   # Uranium Enrichment Plant), 3 cargos (Ballistic Missile,
@@ -1410,12 +1420,12 @@
                   # zzz_AMC_* sorts after Schedule_I_v*, so a composite that
                   # did not name Cargos_ScheduleI would drop them silently.
                   # Do not swap in the store's _101_P here.
-                  "zzz_AMC_Missile_v0.1.4_0.7.20_SERVER_101_P" = true;
-                  "zzz_AMC_MissileCargo_v0.1.4_0.7.20_DTFCompat_102_P" = true;
+                  # "zzz_AMC_Missile_v0.1.4_0.7.20_SERVER_101_P" = true;
+                  # "zzz_AMC_MissileCargo_v0.1.4_0.7.20_DTFCompat_102_P" = true;
                   # DataTableFramework + Overseas Import cars (0.7.20): aligns
                   # staging with prod and replaces the ephemeral runtime drop-in.
-                  "AAAA_DataTableFramework_99_P" = true;
-                  "zzz_OverseasImport_Server_v2_P" = true;
+                  # "AAAA_DataTableFramework_99_P" = true;
+                  # "zzz_OverseasImport_Server_v2_P" = true;
                   # C1 Shuto loop dedicated-server pak (WindowsServer cook of the
                   # C1 project, 61,986,235 B, sha256 ed3fcfd5a8d20546d8a412dd8521
                   # 8226ac812c9bb0ac9393fd713903075d83f6). Render assets stripped,
