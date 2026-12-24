@@ -383,6 +383,19 @@
               # referencing both child tables (Items_SlidesAttachments +
               # Items_ProxyRepair) — 208,708 B, sha256 9a1ba767…b330f3
               "zzzzSlideZone_ProxyTech_Compat_7.20_P" = true;
+              # GATE's AMC Tires V5.1 (0.7.21) — delta-only repack of the
+              # author's AMC_Tires_V5.1_7.21_P.pak (923,514 B, posted in the
+              # Discord "AMC Tires" forum thread 2026-12-22): ships only the
+              # VehicleParts_AMCTires row table + 30 AMC_* tire assets and
+              # DROPS the author's own VehicleParts composite, so DTF 1.9
+              # stays the single owner of VehicleParts (its parent list
+              # already references VehicleParts_AMCTires). 62 files, 70,510 B,
+              # sha256 ebbb32b0…dd43; staging-boot verified 2026-12-24
+              # (AMC_Sport_69 installed on a player vehicle, server + client
+              # logs clean). Staged in .mod-cache/paks (steam:modders 644) on
+              # both hosts + published under releases/mods/. Clients install
+              # GATE's AMC_Tires_V5.1_7.21_P.pak from the "AMC Tires" thread.
+              "AMC_Tires_V5.1_7.21_Delta_P" = true;
               # 0.7.20 reference set (all OFF above the block). Re-enable a key
               # only after its 0.7.21 pak is staged + boot-tested.
               # 0.7.20 (dedi build 26722073). Mods with 0.7.20 paks:
