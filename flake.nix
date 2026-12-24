@@ -1360,6 +1360,15 @@
                   # parent referencing both child tables (Items_SlidesAttachments
                   # + Items_ProxyRepair) — 208,708 B, sha256 9a1ba767…b330f3
                   "zzzzSlideZone_ProxyTech_Compat_7.20_P" = true;
+                  # qxZap MoreTuning 0.7.21 SERVER pak (operator Sharry upload
+                  # 2026-12-24): 2,015,922 B, sha256 33ab175a…677c3, 756 files
+                  # (376 part assets + its own VehicleParts composite +
+                  # VehicleParts_MoreTuning child). DTF 1.9 lists
+                  # VehicleParts_MoreTuning and its _99_P patch priority (99)
+                  # beats this plain _P composite, so the tuning rows resolve
+                  # through DTF. Client carries qxZap_MoreTuning_P.pak
+                  # 215,893,287 B (CustomPak accepted + enabled).
+                  "qxZap_MoreTuning_Server_P" = true;
                   CarPartsImport_P = false;
                   MoneyRun_P = false;
                   qxZap_CranyUnlocked_P = false;
