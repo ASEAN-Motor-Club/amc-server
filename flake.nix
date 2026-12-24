@@ -1389,6 +1389,17 @@
                   "zzz_AMC_Missile_v0.1.7_0.7.21_SERVER_P" = true;
                   "zzz_AMC_MissileCargo_v0.1.7_0.7.21_P" = true;
                   "zzzz_AMC_Composites_v0.1.0_0.7.21_999_P" = true;
+                  # GATE's AMC Tires V5.1 (0.7.21) — delta-only repack of the
+                  # author's AMC_Tires_V5.1_7.21_P.pak (923,514 B, posted in the
+                  # Discord "AMC Tires" forum thread 2026-12-22): ships only the
+                  # VehicleParts_AMCTires row table + 30 AMC_* tire assets and
+                  # DROPS the author's own VehicleParts composite, so DTF 1.9
+                  # stays the single owner of VehicleParts (its parent list
+                  # already references VehicleParts_AMCTires). 62 files, 70,510 B,
+                  # sha256 ebbb32b0…dd43; round-trip verified (child uexp
+                  # e1876eda…d6d7). APF_* rows inside the child table point at
+                  # assets from GATE's APF pack (not shipped here).
+                  "AMC_Tires_V5.1_7.21_Delta_P" = true;
                   CarPartsImport_P = false;
                   MoneyRun_P = false;
                   qxZap_CranyUnlocked_P = false;
