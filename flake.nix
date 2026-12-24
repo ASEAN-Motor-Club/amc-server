@@ -1369,6 +1369,26 @@
                   # through DTF. Client carries qxZap_MoreTuning_P.pak
                   # 215,893,287 B (CustomPak accepted + enabled).
                   "qxZap_MoreTuning_Server_P" = true;
+                  # AMC 0.7.21 rebuilds (2026-12-24, staging boot test): our own
+                  # paks rebuilt against the 0.7.21 client/server paks on top
+                  # of the 0.7.21 DTF 1.9 above. Staged in .mod-cache/paks
+                  # (steam:modders 644) + /var/lib/mod-releases/mods.
+                  #   Industry v0.5.0 DTFCompat — 2,136,857 B, sha256 068a4ccd…e45d
+                  #     (10 cargos + recipes, Cargos composite 97 rows +
+                  #     Cargos_AMCIndustry 11 rows, 7 parents)
+                  #   Missile v0.1.7 SERVER — 11,933,883 B, sha256 173a8728…69b3c5
+                  #     (3 constructible plants, 10 AMC materials/meshes)
+                  #   MissileCargo v0.1.7 — 1,859,285 B, sha256 e5530f94…f97e0
+                  #     (Cargos_AMCMissile 3 rows)
+                  #   Composites hub 0.1.0 — 748,282 B, sha256 fd23a8ca…e2cb7
+                  #     (Buildings 543 rows/8 parents, Cargos 97/10, Items 656/26)
+                  # AMC Pyramid v0.9.2 SERVER is still rebuilding (the 0.7.21
+                  # pak is not staged yet) — add its key in a follow-up once
+                  # the build finishes and is dump-verified.
+                  "zzzzz_AMC_Industry_v0.5.0_0.7.21_DTFCompat_100_P" = true;
+                  "zzz_AMC_Missile_v0.1.7_0.7.21_SERVER_P" = true;
+                  "zzz_AMC_MissileCargo_v0.1.7_0.7.21_P" = true;
+                  "zzzz_AMC_Composites_v0.1.0_0.7.21_999_P" = true;
                   CarPartsImport_P = false;
                   MoneyRun_P = false;
                   qxZap_CranyUnlocked_P = false;
