@@ -363,15 +363,28 @@
             #modVersion = "server-v0.40.0-rc8";
             modVersion = (import ./mod-versions.nix).main;
             enableExternalMods = {
-              # 0.7.21 update (2026-12-22): ALL external paks disabled until a
-              # 0.7.21 build exists for each. Every enabled key below is a 0.7.20
-              # pak; a version-mismatched pak crash-loops a 0.7.21 boot. Only
-              # Maja's Detail Works V4.3 has a 7.21 server pak on Nexus so far
-              # (Trailer Works V8.2, SlideZone, ProxyTech, DataTableFramework
-              # 1.06 are still 0.7.20-only; the AMC paks below need a rebuild
-              # against the 0.7.21 pak). Re-enable each key only after its
-              # 0.7.21 pak is staged + boot-tested; comments below are the
-              # 0.7.20 reference set.
+              # 0.7.21 external set (2026-12-24): the 7 paks boot-tested on
+              # staging Jeju (PR #849) with a functional client check. Staged
+              # in .mod-cache/paks (steam:modders 644) and sha256-verified;
+              # they activate at the next Mon/Thu restart. Every other 0.7.20
+              # pak below stays OFF: a version-mismatched pak crash-loops a
+              # 0.7.21 boot (status=3/NOTIMPLEMENTED) and Trailer Works V8.1,
+              # Schedule_I v0.7.9 and the AMC paks have no 0.7.21 build yet.
+              # DTF 1.9 must stay with the rest — MoreAttachments/Slide items
+              # ride on its composite.
+              "AAAA_DataTableFramework_99_P" = true; # DTF 1.9 — 2,057,934 B, sha256 87b3da80…2d78
+              "qxZap_satigt3_MoreAttachments_P" = true; # MoreAttachments 1.9 — 54,066,737 B, sha256 32560e87…61538
+              "MajasDetailWorksV4.4-7.21-SERVER_P" = true; # Maja Detail Works V4.4 (DEDI SERVER ONLY) — 18,778,407 B, sha256 28df5699…52067
+              "SlideZone_Attachments_P" = true; # Slide Industries 1.0.4 — 51,202,305 B, sha256 3122c3c7…7eb50
+              "SlideZone_LightController_P" = true; # Slide Industries 1.0.4 — 83,935 B, sha256 da6f7d73…ae374
+              "ProxyTech_RepairKit_P" = true; # ProxyTech RepairKit 1.0-7.21 — 2,355,969 B, sha256 6fadad9e…1783
+              # Slide+ProxyTech compat composite (author keeps the _7.20_
+              # filename in the 0.7.21 zip; do not rename). Only Items parent
+              # referencing both child tables (Items_SlidesAttachments +
+              # Items_ProxyRepair) — 208,708 B, sha256 9a1ba767…b330f3
+              "zzzzSlideZone_ProxyTech_Compat_7.20_P" = true;
+              # 0.7.20 reference set (all OFF above the block). Re-enable a key
+              # only after its 0.7.21 pak is staged + boot-tested.
               # 0.7.20 (dedi build 26722073). Mods with 0.7.20 paks:
               #   Maja's Detail Works V4 (DEDI SERVER ONLY, uploaded 2026-11-13)
               #   Maja's Trailer Works V8.1 (Nexus mod 13, 2026-11-19): one
