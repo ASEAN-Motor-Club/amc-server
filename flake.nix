@@ -1332,16 +1332,34 @@
                 # lags the hotfix and a config-absent start would reinstall
                 # the 0.7.20 build.
                 betaBranch = "test";
-                # 0.7.21 testbed: Jeju map, vanilla pak set. Every 0.7.20
-                # external pak crash-loops a 0.7.21 boot
-                # (status=3/NOTIMPLEMENTED); pins are off until rebuilt.
+                # 0.7.21 testbed: Jeju map. Every 0.7.20 external pak
+                # crash-loops a 0.7.21 boot (status=3/NOTIMPLEMENTED); the
+                # 0.7.21 external set is enabled below for the boot test.
                 modVersion = (import ./mod-versions.nix).staging;
                 enableExternalMods = {
-                  # 0.7.21 update (2026-12-23): ALL external paks disabled on
-                  # staging. Every key that was enabled was a 0.7.20 pak, and
-                  # a version-mismatched pak crash-loops a 0.7.21 boot. This
-                  # instance is the 0.7.21 mod testbed: re-enable a key only
-                  # after its 0.7.21 pak is staged + boot-tested here.
+                  # 0.7.21 update (2026-12-23): every 0.7.20 external pak was
+                  # disabled on staging — a version-mismatched pak crash-loops
+                  # a 0.7.21 boot. This instance is the 0.7.21 mod testbed:
+                  # re-enable a key only after its 0.7.21 pak is staged +
+                  # boot-tested here.
+                  # 0.7.21 external pak set (2026-12-24, staging boot test):
+                  # 7 paks staged in .mod-cache/paks (steam:modders 644), all
+                  # sha256-verified against the operator's Nexus downloads
+                  # (128,753,995 B total). DTF 1.9 must stay with the rest —
+                  # the MoreAttachments/Slide items ride on its composite.
+                  # The 0.7.20 copies they replace are in
+                  # .mod-cache/paks-0.7.20-bak/.
+                  "AAAA_DataTableFramework_99_P" = true; # DTF 1.9 — 2,057,934 B, sha256 87b3da80…2d78
+                  "qxZap_satigt3_MoreAttachments_P" = true; # MoreAttachments 1.9 — 54,066,737 B, sha256 32560e87…61538
+                  "MajasDetailWorksV4.4-7.21-SERVER_P" = true; # Maja Detail Works V4.4 (DEDI SERVER ONLY) — 18,778,407 B, sha256 28df5699…52067
+                  "SlideZone_Attachments_P" = true; # Slide Industries 1.0.4 — 51,202,305 B, sha256 3122c3c7…7eb50
+                  "SlideZone_LightController_P" = true; # Slide Industries 1.0.4 — 83,935 B, sha256 da6f7d73…ae374
+                  "ProxyTech_RepairKit_P" = true; # ProxyTech RepairKit 1.0-7.21 — 2,355,969 B, sha256 6fadad9e…1783
+                  # Slide+ProxyTech compat composite (author keeps the _7.20_
+                  # filename in the 0.7.21 zip; do not rename). Only Items
+                  # parent referencing both child tables (Items_SlidesAttachments
+                  # + Items_ProxyRepair) — 208,708 B, sha256 9a1ba767…b330f3
+                  "zzzzSlideZone_ProxyTech_Compat_7.20_P" = true;
                   CarPartsImport_P = false;
                   MoneyRun_P = false;
                   qxZap_CranyUnlocked_P = false;
