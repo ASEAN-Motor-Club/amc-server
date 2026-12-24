@@ -1,4 +1,4 @@
 {
-  main = "server-v0.44.13";
-  staging = "server-v0.44.13";
+  main = "server-v0.44.14";
+  staging = "server-v0.44.14";
 }
