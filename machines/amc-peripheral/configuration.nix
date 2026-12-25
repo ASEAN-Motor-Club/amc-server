@@ -1499,7 +1499,7 @@ in {
       PINS = "amc-peripheral amc-backend";
     };
 
-    path = with pkgs; [git nix coreutils jq curl util-linux openssl python3];
+    path = with pkgs; [git nix coreutils gawk jq curl util-linux openssl python3];
 
     script = ''
       set -euo pipefail
@@ -1566,7 +1566,7 @@ in {
       log_step "nix flake update"
       (
         cd "$REPO_DIR"
-        NIX_CONFIG="access-tokens github.com=$INSTALL_TOKEN" \
+        NIX_CONFIG="access-tokens = github.com=$INSTALL_TOKEN" \
           nix --extra-experimental-features "nix-command flakes" \
           flake update $PINS
       )
