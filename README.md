@@ -36,6 +36,8 @@ All submodules reside in the [ASEAN-Motor-Club](https://github.com/ASEAN-Motor-C
 
 ## Deployment
 
+[ASEAN City browser client and dedicated server](machines/amc-peripheral/aseancity/README.md) run on `amc-peripheral` at `game.aseanmotorclub.com`. The private game release is installed separately from the NixOS configuration.
+
 ### Prerequisites
 
 - [Nix](https://nixos.org/download.html) installed with flakes enabled.
