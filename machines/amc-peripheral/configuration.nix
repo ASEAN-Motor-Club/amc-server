@@ -75,6 +75,7 @@
 in {
   imports = [
     ./hardware-configuration.nix
+    ./aseancity
     ../../nix/unreal-headless.nix
     # nginx built from the 1.30.7 tarball — see the module for why.
     ../../nix/nginx.nix
