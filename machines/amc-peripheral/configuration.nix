@@ -1544,7 +1544,11 @@ in {
         git init -q "$REPO_DIR"
         git -C "$REPO_DIR" remote add origin "https://github.com/$ORG/$REPO.git"
       fi
-      git -C "$REPO_DIR" fetch -q origin "https://x-access-token:$INSTALL_TOKEN@github.com/$ORG/$REPO.git" master
+      # The token URL is the remote itself: passing it after `origin` made git
+      # treat it as a refspec and the sync died with `invalid refspec` before
+      # any bump could happen. Use the same URL for the push below.
+      TOKEN_REMOTE="https://x-access-token:$INSTALL_TOKEN@github.com/$ORG/$REPO.git"
+      git -C "$REPO_DIR" fetch -q "$TOKEN_REMOTE" master
       git -C "$REPO_DIR" checkout -q -B "$BRANCH" FETCH_HEAD
 
       # --- Bump pins: gitlink via index, flake.lock via nix ---
@@ -1583,7 +1587,7 @@ in {
       log_step "committing + pushing $BRANCH"
       git -C "$REPO_DIR" -c user.name="amc-pin-bot" -c user.email="bot@aseanmotorclub.com" \
         commit -q -m "chore: bump service pins (gitlink + flake.lock)"
-      git -C "$REPO_DIR" push -qf origin "$BRANCH"
+      git -C "$REPO_DIR" push -qf "$TOKEN_REMOTE" "$BRANCH"
 
       # --- Changelog ---
       {
