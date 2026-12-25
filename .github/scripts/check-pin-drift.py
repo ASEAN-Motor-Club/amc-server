@@ -91,7 +91,9 @@ def main() -> int:
                 text=True,
                 check=True,
             ).stdout
-            sha = out.split()[2] if out else None
+            # `git ls-files -s` row is `<mode> <sha> <stage>\t<path>`: the
+            # sha is field 1, not 2 (2 is the stage, always "0").
+            sha = out.split()[1] if out else None
         else:
             sha = tree_gitlink(path)
         if sha is None:
