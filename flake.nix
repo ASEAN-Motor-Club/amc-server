@@ -1402,8 +1402,12 @@
                   #   Industry v0.5.0 DTFCompat — 2,136,857 B, sha256 068a4ccd…e45d
                   #     (10 cargos + recipes, Cargos composite 97 rows +
                   #     Cargos_AMCIndustry 11 rows, 7 parents)
-                  #   Missile v0.1.7 SERVER — 11,933,883 B, sha256 173a8728…69b3c5
-                  #     (3 constructible plants, 10 AMC materials/meshes)
+                  #   Missile v0.1.7 SERVER — 11,933,883 B, sha256 b48f4b15…2565c4
+                  #     (3 constructible plants, 10 AMC materials/meshes; rebuilt
+                  #     2026-12-26 with the Materials-map float fix — the earlier
+                  #     build wrote int bits into the Float map and its sites
+                  #     showed no required materials; CLIENT pak 8d914df6…1733787).
+                  #     Boot-tested on staging 04:45 UTC, session created, 0 errors.
                   #   MissileCargo v0.1.7 — 1,859,285 B, sha256 e5530f94…f97e0
                   #     (Cargos_AMCMissile 3 rows)
                   #   Composites hub 0.1.0 — 748,282 B, sha256 fd23a8ca…e2cb7
