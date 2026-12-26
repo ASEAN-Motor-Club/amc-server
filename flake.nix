@@ -1408,11 +1408,17 @@
                   #     (Cargos_AMCMissile 3 rows)
                   #   Composites hub 0.1.0 — 748,282 B, sha256 fd23a8ca…e2cb7
                   #     (Buildings 543 rows/8 parents, Cargos 97/10, Items 656/26)
-                  #   Pyramid v0.9.2 SERVER 0.7.21 — 3,131,414 B, sha256
-                  #     aebdf3f8…4d4327 (19 building rows + 19 blueprint items +
+                  #   Pyramid v0.9.2 SERVER 0.7.21 — 3,105,362 B, sha256
+                  #     d5b82c1d…3deb0b (19 building rows + 19 blueprint items +
                   #     15 tiered actors + Pyramid_Sink DP + 2 meshes, 52 files;
-                  #     segmented rebuild, 0 retries). Staged in .mod-cache/paks
-                  #     + /var/lib/mod-releases/mods.
+                  #     segmented rebuild, 0 retries, boot-tested on staging
+                  #     03:22–03:28 UTC 2026-12-26 with session created, 0
+                  #     errors). CLIENT pak 2,864,308 B, sha256 4914bb25…706b5e
+                  #     on /var/lib/mod-releases/mods. Rebuilt with the current
+                  #     UAssetTool (clear_static_meshes emits no imports; the
+                  #     earlier build appended Name=None imports and crashed
+                  #     FAsyncLoadingThread at world load). Staged in
+                  #     .mod-cache/paks + /var/lib/mod-releases/mods.
                   "zzzzz_AMC_Pyramid_v0.9.2_0.7.21_SERVER_100_P" = true;
                   "zzzzz_AMC_Industry_v0.5.0_0.7.21_DTFCompat_100_P" = true;
                   "zzz_AMC_Missile_v0.1.7_0.7.21_SERVER_P" = true;
