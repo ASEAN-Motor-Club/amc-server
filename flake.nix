@@ -1408,9 +1408,12 @@
                   #     (Cargos_AMCMissile 3 rows)
                   #   Composites hub 0.1.0 — 748,282 B, sha256 fd23a8ca…e2cb7
                   #     (Buildings 543 rows/8 parents, Cargos 97/10, Items 656/26)
-                  # AMC Pyramid v0.9.2 SERVER is still rebuilding (the 0.7.21
-                  # pak is not staged yet) — add its key in a follow-up once
-                  # the build finishes and is dump-verified.
+                  #   Pyramid v0.9.2 SERVER 0.7.21 — 3,131,414 B, sha256
+                  #     aebdf3f8…4d4327 (19 building rows + 19 blueprint items +
+                  #     15 tiered actors + Pyramid_Sink DP + 2 meshes, 52 files;
+                  #     segmented rebuild, 0 retries). Staged in .mod-cache/paks
+                  #     + /var/lib/mod-releases/mods.
+                  "zzzzz_AMC_Pyramid_v0.9.2_0.7.21_SERVER_100_P" = true;
                   "zzzzz_AMC_Industry_v0.5.0_0.7.21_DTFCompat_100_P" = true;
                   "zzz_AMC_Missile_v0.1.7_0.7.21_SERVER_P" = true;
                   "zzz_AMC_MissileCargo_v0.1.7_0.7.21_P" = true;
