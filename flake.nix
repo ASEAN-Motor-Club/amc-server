@@ -1439,6 +1439,26 @@
                   # e1876eda…d6d7). APF_* rows inside the child table point at
                   # assets from GATE's APF pack (not shipped here).
                   "AMC_Tires_V5.1_7.21_Delta_P" = true;
+                  # Overseas Import v7 (Catheon, 2026-12-26 Sharry drop, 0.7.21
+                  # client build): author's OverseasImport_v7_P.pak is the full
+                  # CLIENT pak (1,857 records, 186,582,903 B, sha256
+                  # fc2e8771…9cb332) incl. Textures/UI/Wipers for all 18 cars;
+                  # the server pak below is the same strip policy as v2/v6:
+                  # DROP Textures/** (577) + their .ubulk, ReservedRegistration/
+                  # Catalogs/** (6), Slots/SlotNN/DealerComponent.* (32),
+                  # _cog/_paintfix/_paint2fix .txt (12) → 1,230 records,
+                  # 179,351,906 B, sha256 8422fc40…c86787; round-trip
+                  # hash-list verified (added 0 / changed 0 / removed 627).
+                  # Cooked for 0.7.21: Slot17 DT_Vehicles row 'Toyota_Fortuner'
+                  # carries the full 0.7.21 42-field VehicleRow struct and
+                  # parses clean under the 0.7.21 Mappings.usmap. New claim =
+                  # Slot17 (v6 claimed 01-14,16,21,25); no other pinned pak
+                  # ships ReservedRegistration/Slots paths (only DTF 1.9's
+                  # parent lists name Slot01..32). Staged in .mod-cache/paks +
+                  # /var/lib/mod-releases/mods. Dealer pad from its Slot17
+                  # DealerComponent: (227986.487, -183496.35, -21929.554),
+                  # yaw -49.774 → staging amc_vehicledealership row 19.
+                  "zzz_OverseasImport_Server_v7_stripped_P" = true;
                   CarPartsImport_P = false;
                   MoneyRun_P = false;
                   qxZap_CranyUnlocked_P = false;
