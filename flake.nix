@@ -375,14 +375,16 @@
               "AAAA_DataTableFramework_99_P" = true; # DTF 1.9 — 2,057,934 B, sha256 87b3da80…2d78
               "qxZap_satigt3_MoreAttachments_P" = true; # MoreAttachments 1.9 — 54,066,737 B, sha256 32560e87…61538
               "MajasDetailWorksV4.4-7.21-SERVER_P" = true; # Maja Detail Works V4.4 (DEDI SERVER ONLY) — 18,778,407 B, sha256 28df5699…52067
-              "SlideZone_Attachments_P" = true; # Slide Industries 1.0.4 — 51,202,305 B, sha256 3122c3c7…7eb50
-              "SlideZone_LightController_P" = true; # Slide Industries 1.0.4 — 83,935 B, sha256 da6f7d73…ae374
+              "SlideZone_Attachments_P" = true; # Slide Industries 2026-12-27 drop — 52,330,931 B, sha256 c61f79b3…5cd8e (was 51,202,305 / 3122c3c7; 2,630→2,710 files, new SlidesStudio/CabStrobe* items)
+              "SlideZone_LightController_P" = true; # Slide Industries 2026-12-27 drop — 86,509 B, sha256 ec467ce2…1e5ba (was 83,935 / da6f7d73; same 14 files)
               "ProxyTech_RepairKit_P" = true; # ProxyTech RepairKit 1.0-7.21 — 2,355,969 B, sha256 6fadad9e…1783
-              # Slide+ProxyTech compat composite (author keeps the _7.20_
-              # filename in the 0.7.21 zip; do not rename). Only Items parent
-              # referencing both child tables (Items_SlidesAttachments +
-              # Items_ProxyRepair) — 208,708 B, sha256 9a1ba767…b330f3
-              "zzzzSlideZone_ProxyTech_Compat_7.20_P" = true;
+              # Slide+ProxyTech compat composite — 2026-12-27 drop renames it to
+              # _7.21_ (same 12-file composite set: Items/Vehicles/VehicleParts/
+              # CharacterBodyParts/Decals), 208,808 B, sha256 1652f45f…54492.
+              # REPLACES the _7.20_ compat (208,708 B, 9a1ba767…b330f3) — only
+              # one may be enabled. Staging-boot verified 2026-12-27 (Jeju,
+              # 0.7.21 B1193, clean boot + 1-player session, client log clean).
+              "zzzzSlideZone_ProxyTech_Compat_7.21_P" = true;
               # GATE's AMC Tires V5.1 (0.7.21) — delta-only repack of the
               # author's AMC_Tires_V5.1_7.21_P.pak (923,514 B, posted in the
               # Discord "AMC Tires" forum thread 2026-12-22): ships only the
@@ -396,18 +398,27 @@
               # both hosts + published under releases/mods/. Clients install
               # GATE's AMC_Tires_V5.1_7.21_P.pak from the "AMC Tires" thread.
               "AMC_Tires_V5.1_7.21_Delta_P" = true;
-              # Overseas Import v7 (Cathe0n, 2026-12-26 Sharry drop, 0.7.21):
-              # server pak stripped from the author's OverseasImport_v7_P.pak
-              # with the v2/v6 strip policy (DROP Textures/** + .ubulk,
-              # ReservedRegistration/Catalogs/**, Slots/SlotNN/DealerComponent.*,
-              # _cog/_paintfix/_paint2fix .txt): 179,351,906 B, sha256
-              # 97199066…837aa1 (V8B+Zlib). 18 cars incl. the 2013 Toyota
-              # Fortuner (Slot17). Staged in .mod-cache/paks (steam:modders
-              # 644) + /var/lib/mod-releases/mods on both hosts. Staging-boot
-              # verified on Jeju (2026-12-26 15:40 UTC, 0.7.21 B1193, all 17
-              # dealership rows spawned). Activates on the next Mon/Thu
-              # scheduled restart.
-              "zzz_OverseasImport_Server_v7_stripped_P" = true;
+              # Overseas Import v7 REVISION (Catheon, 2026-12-27 Sharry drop,
+              # 0.7.21): author kept the v7 client filename but the build
+              # changed — 1,965 records vs 1,857 (+108 mirror meshes:
+              # RoomMirror + SideMirror_L/R for all 18 cars; 41 updated
+              # records incl. every BP_<Car>, EvoV/Fortuner SM_chassis01,
+              # Slot17 DealerComponent). Client pak 188,498,148 B, sha256
+              # cb7e9a62…f609. Server pak re-stripped with the SAME v2/v6/v7
+              # policy: DROP Textures/** (577) + their .ubulk,
+              # ReservedRegistration/Catalogs/** (6), Slots/SlotNN/
+              # DealerComponent.* (32), _cog/_paintfix/_paint2fix .txt (12)
+              # → 1,338 records, 181,267,150 B, sha256 277798f3…a66448;
+              # round-trip hash-list verified (added 0 / changed 0 / removed
+              # 627). Named _v7b_ so it does not collide with the Dec-26 v7
+              # server pak (179,351,906 B, 97199066…, still in both stores).
+              # Slot17 DealerComponent pad unchanged vs the live row:
+              # (65496.682, 641674.104, -8392.721), yaw -43.225.
+              # Staged .mod-cache/paks + /var/lib/mod-releases/mods on both
+              # hosts; staging-boot verified 2026-12-27 (Jeju, 0.7.21 B1193,
+              # clean boot + 1-player session, client paks 17/17 mounted).
+              # Activates at the next Mon/Thu scheduled restart.
+              "zzz_OverseasImport_Server_v7b_stripped_P" = true;
               # 0.7.20 reference set (all OFF above the block). Re-enable a key
               # only after its 0.7.21 pak is staged + boot-tested.
               # 0.7.20 (dedi build 26722073). Mods with 0.7.20 paks:
