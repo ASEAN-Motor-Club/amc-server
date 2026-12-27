@@ -1390,14 +1390,14 @@
                   "AAAA_DataTableFramework_99_P" = true; # DTF 1.9 — 2,057,934 B, sha256 87b3da80…2d78
                   "qxZap_satigt3_MoreAttachments_P" = true; # MoreAttachments 1.9 — 54,066,737 B, sha256 32560e87…61538
                   "MajasDetailWorksV4.4-7.21-SERVER_P" = true; # Maja Detail Works V4.4 (DEDI SERVER ONLY) — 18,778,407 B, sha256 28df5699…52067
-                  "SlideZone_Attachments_P" = true; # Slide Industries 1.0.4 — 51,202,305 B, sha256 3122c3c7…7eb50
-                  "SlideZone_LightController_P" = true; # Slide Industries 1.0.4 — 83,935 B, sha256 da6f7d73…ae374
+                  "SlideZone_Attachments_P" = true; # Slide Industries 2026-12-27 drop — 52,330,931 B, sha256 c61f79b3…5cd8e (was 51,202,305 / 3122c3c7; 2,630→2,710 files, new SlidesStudio/CabStrobe* items)
+                  "SlideZone_LightController_P" = true; # Slide Industries 2026-12-27 drop — 86,509 B, sha256 ec467ce2…1e5ba (was 83,935 / da6f7d73; same 14 files)
                   "ProxyTech_RepairKit_P" = true; # ProxyTech RepairKit 1.0-7.21 — 2,355,969 B, sha256 6fadad9e…1783
-                  # Slide+ProxyTech compat composite (author keeps the _7.20_
-                  # filename in the 0.7.21 zip; do not rename). Only Items
-                  # parent referencing both child tables (Items_SlidesAttachments
-                  # + Items_ProxyRepair) — 208,708 B, sha256 9a1ba767…b330f3
-                  "zzzzSlideZone_ProxyTech_Compat_7.20_P" = true;
+                  # Slide+ProxyTech compat composite — 2026-12-27 drop renames it to
+                  # _7.21_ (same 12-file composite set: Items/Vehicles/VehicleParts/
+                  # CharacterBodyParts/Decals), 208,808 B, sha256 1652f45f…54492.
+                  # REPLACES the _7.20_ compat (208,708 B) — enable only one of them.
+                  "zzzzSlideZone_ProxyTech_Compat_7.21_P" = true;
                   # qxZap MoreTuning 0.7.21 SERVER pak (operator Sharry upload
                   # 2026-12-24): 2,015,922 B, sha256 33ab175a…677c3, 756 files
                   # (376 part assets + its own VehicleParts composite +
@@ -1451,26 +1451,23 @@
                   # e1876eda…d6d7). APF_* rows inside the child table point at
                   # assets from GATE's APF pack (not shipped here).
                   "AMC_Tires_V5.1_7.21_Delta_P" = true;
-                  # Overseas Import v7 (Catheon, 2026-12-26 Sharry drop, 0.7.21
-                  # client build): author's OverseasImport_v7_P.pak is the full
-                  # CLIENT pak (1,857 records, 186,582,903 B, sha256
-                  # fc2e8771…9cb332) incl. Textures/UI/Wipers for all 18 cars;
-                  # the server pak below is the same strip policy as v2/v6:
-                  # DROP Textures/** (577) + their .ubulk, ReservedRegistration/
-                  # Catalogs/** (6), Slots/SlotNN/DealerComponent.* (32),
-                  # _cog/_paintfix/_paint2fix .txt (12) → 1,230 records,
-                  # 179,351,906 B, sha256 8422fc40…c86787; round-trip
-                  # hash-list verified (added 0 / changed 0 / removed 627).
-                  # Cooked for 0.7.21: Slot17 DT_Vehicles row 'Toyota_Fortuner'
-                  # carries the full 0.7.21 42-field VehicleRow struct and
-                  # parses clean under the 0.7.21 Mappings.usmap. New claim =
-                  # Slot17 (v6 claimed 01-14,16,21,25); no other pinned pak
-                  # ships ReservedRegistration/Slots paths (only DTF 1.9's
-                  # parent lists name Slot01..32). Staged in .mod-cache/paks +
-                  # /var/lib/mod-releases/mods. Dealer pad from its Slot17
-                  # DealerComponent: (227986.487, -183496.35, -21929.554),
-                  # yaw -49.774 → staging amc_vehicledealership row 19.
-                  "zzz_OverseasImport_Server_v7_stripped_P" = true;
+                  # Overseas Import v7 REVISION (Catheon, 2026-12-27 Sharry drop,
+                  # 0.7.21): author kept the v7 client filename but the build
+                  # changed — 1,965 records vs 1,857 (+108 mirror meshes:
+                  # RoomMirror + SideMirror_L/R for all 18 cars; 41 updated
+                  # records incl. every BP_<Car>, EvoV/Fortuner SM_chassis01,
+                  # Slot17 DealerComponent). Client pak 188,498,148 B, sha256
+                  # cb7e9a62…f609. Server pak re-stripped with the SAME v2/v6/v7
+                  # policy: DROP Textures/** (577) + their .ubulk,
+                  # ReservedRegistration/Catalogs/** (6), Slots/SlotNN/
+                  # DealerComponent.* (32), _cog/_paintfix/_paint2fix .txt (12)
+                  # → 1,338 records, 181,267,150 B, sha256 277798f3…a66448;
+                  # round-trip hash-list verified (added 0 / changed 0 / removed
+                  # 627). Named _v7b_ so it does not collide with the previous v7
+                  # server pak (8422fc40…, still in the store/cache). Staged in
+                  # .mod-cache/paks + /var/lib/mod-releases/mods. Dealer pad row
+                  # unchanged (Slot17 DealerComponent values are the same).
+                  "zzz_OverseasImport_Server_v7b_stripped_P" = true;
                   CarPartsImport_P = false;
                   MoneyRun_P = false;
                   qxZap_CranyUnlocked_P = false;
