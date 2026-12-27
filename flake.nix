@@ -396,6 +396,18 @@
               # both hosts + published under releases/mods/. Clients install
               # GATE's AMC_Tires_V5.1_7.21_P.pak from the "AMC Tires" thread.
               "AMC_Tires_V5.1_7.21_Delta_P" = true;
+              # Overseas Import v7 (Cathe0n, 2026-12-26 Sharry drop, 0.7.21):
+              # server pak stripped from the author's OverseasImport_v7_P.pak
+              # with the v2/v6 strip policy (DROP Textures/** + .ubulk,
+              # ReservedRegistration/Catalogs/**, Slots/SlotNN/DealerComponent.*,
+              # _cog/_paintfix/_paint2fix .txt): 179,351,906 B, sha256
+              # 97199066…837aa1 (V8B+Zlib). 18 cars incl. the 2013 Toyota
+              # Fortuner (Slot17). Staged in .mod-cache/paks (steam:modders
+              # 644) + /var/lib/mod-releases/mods on both hosts. Staging-boot
+              # verified on Jeju (2026-12-26 15:40 UTC, 0.7.21 B1193, all 17
+              # dealership rows spawned). Activates on the next Mon/Thu
+              # scheduled restart.
+              "zzz_OverseasImport_Server_v7_stripped_P" = true;
               # 0.7.20 reference set (all OFF above the block). Re-enable a key
               # only after its 0.7.21 pak is staged + boot-tested.
               # 0.7.20 (dedi build 26722073). Mods with 0.7.20 paks:
