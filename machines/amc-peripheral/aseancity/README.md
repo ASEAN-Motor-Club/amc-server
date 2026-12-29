@@ -67,6 +67,25 @@ ssh -N -L 127.0.0.1:18089:127.0.0.1:8089 root@amc-peripheral
 curl -fsS -H "Authorization: Bearer $API_TOKEN" http://127.0.0.1:18089/api/v1/players
 ```
 
+## AMC Discord
+
+The community bot edits a separate board in Motor Town’s status channel and
+relays World Chat through the ASEAN City game chat channel. The local launcher
+uses the private release’s embedding API. It exposes status, a limited roster
+and inbound chat on loopback port 7013. It sends signed events to the bot on
+loopback port 7012. Neither port needs an nginx route or an open firewall port.
+
+The first startup creates a root-only credential file under
+`/var/lib/aseancity-discord`. The two systemd units read it directly. No
+management token is needed. Keep `amc-discord` reserved in any additional
+`WEBHOOKS` settings. Private shifts, photo posts and job receipts are excluded.
+Older releases show Discord replies as server messages prefixed with
+`[Discord]`. New releases use native Discord labels and a sharing notice.
+
+Check `curl -fsS http://127.0.0.1:7012/healthz` and
+`curl -fsS http://127.0.0.1:7013/api/v1/status` on the host. The deploy workflow
+checks both and activates the bot if the receiver was not already running.
+
 ## Check changes in amc-server
 
 ```sh

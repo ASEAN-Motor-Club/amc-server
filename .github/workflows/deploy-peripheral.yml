@@ -25,6 +25,19 @@ jobs:
           # systemd namespace restrictions) and wait for it to complete.
           systemctl start amc-peripheral-deploy
 
+      - name: Activate ASEAN City relay
+        run: |
+          export PATH="/run/current-system/sw/bin:$PATH"
+          # amc-bot intentionally opts out of automatic restarts. Only
+          # restart on initial activation or if the receiver is unhealthy.
+          systemctl is-active --quiet aseancity-discord-keys.service
+          if ! curl -fsS --max-time 3 http://127.0.0.1:7012/healthz >/dev/null; then
+            systemctl restart amc-bot.service
+          fi
+          systemctl is-active --quiet amc-bot.service
+          curl -fsS --retry 5 --retry-connrefused --max-time 5 http://127.0.0.1:7012/healthz
+          curl -fsS --retry 5 --retry-connrefused --max-time 5 http://127.0.0.1:7013/api/v1/status
+
       - name: Health check
         run: |
           echo "Checking services..."

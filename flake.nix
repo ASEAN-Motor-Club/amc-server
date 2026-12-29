@@ -41,6 +41,8 @@
     ragenix.url = "github:yaxitech/ragenix";
     ragenix.inputs.nixpkgs.follows = "nixpkgs";
     quadlet-nix.url = "github:SEIAROTg/quadlet-nix";
+    # Keep the deploy runner current independently of the YouTrack pin.
+    runner-pkgs.url = "github:NixOS/nixpkgs/08188e72276848880a783b2a36619fe3766f3173";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
     opencode.url = "github:anomalyco/opencode";
     mt-pak-extract = {
@@ -1152,7 +1154,7 @@
                 name = "amc-peripheral";
                 tokenFile = "/var/lib/github-runner-token/token";
                 user = "root";
-                package = nixpkgs-unstable.legacyPackages.${pkgs.system}.github-runner;
+                package = inputs.runner-pkgs.legacyPackages.${pkgs.system}.github-runner;
                 extraLabels = ["deploy-peripheral" "nix"];
                 extraPackages = with pkgs; [nix git openssh nixos-rebuild gh];
                 serviceOverrides = {
