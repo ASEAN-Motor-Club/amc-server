@@ -65,11 +65,11 @@
         "uv2nix": "uv2nix_2"
       },
       "locked": {
-        "lastModified": 1798177911,
-        "narHash": "sha256-BjIrJqqtzkbaeGAql8S+RAEJlfyWKR4Hp52/TNR9GLA=",
+        "lastModified": 1798532018,
+        "narHash": "sha256-HYtNw8M9p88P2KdWrrVLk6m+KValcPH4T8tKBmXaDhY=",
         "owner": "ASEAN-Motor-Club",
         "repo": "amc-peripheral",
-        "rev": "98276a798f3ed78575990c580bfd777da4376990",
+        "rev": "66277537ff40d50fa496bc3ce33d562a054c655c",
         "type": "github"
       },
       "original": {
@@ -853,7 +853,24 @@
         "opencode": "opencode",
         "quadlet-nix": "quadlet-nix",
         "ragenix": "ragenix",
+        "runner-pkgs": "runner-pkgs",
         "zomboid-server": "zomboid-server"
+      }
+    },
+    "runner-pkgs": {
+      "locked": {
+        "lastModified": 1798271609,
+        "narHash": "sha256-RyqXT19cGiIB62mtaHsO+FqelbvC+LbF0q211xQyCxY=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "08188e72276848880a783b2a36619fe3766f3173",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "08188e72276848880a783b2a36619fe3766f3173",
+        "type": "github"
       }
     },
     "rust-overlay": {

@@ -1,4 +1,6 @@
-{pkgs, ...}: let
+{config, lib, pkgs, ...}: let
+  credentials = "/var/lib/aseancity-discord/bridge.env";
+  keys = "aseancity-discord-keys.service";
   releases = "/var/lib/aseancity-releases";
   entry = "${releases}/current/server/play.mjs";
   port = "8089";
@@ -31,10 +33,47 @@ in {
     })
   ];
 
+  # Both services run on this machine. Generate independent local credentials
+  # once, outside the Nix store, without changing the shared bot secrets.
+  systemd.services.aseancity-discord-keys = {
+    description = "Prepare private ASEAN City relay credentials";
+    serviceConfig = {
+      Type = "oneshot";
+      RemainAfterExit = true;
+      StateDirectory = "aseancity-discord";
+      StateDirectoryMode = "0700";
+      UMask = "0077";
+    };
+    script = ''
+      if ! test -s ${credentials}; then
+        token=$(${pkgs.openssl}/bin/openssl rand -hex 32)
+        secret=$(${pkgs.openssl}/bin/openssl rand -hex 32)
+        printf 'ASEANCITY_BRIDGE_TOKEN=%s\nASEANCITY_WEBHOOK_SECRET=%s\n' "$token" "$secret" > ${credentials}.new
+        mv ${credentials}.new ${credentials}
+      fi
+    '';
+  };
+
+  systemd.services.amc-bot = {
+    requires = [keys];
+    after = [keys];
+    environment = {
+      ASEANCITY_API_URL = "http://127.0.0.1:7013";
+      ASEANCITY_PUBLIC_URL = "https://game.aseanmotorclub.com/";
+      ASEANCITY_STATUS_CHANNEL_ID = "1347246236234678423";
+      ASEANCITY_GAME_CHAT_CHANNEL_ID = "1587381518152503359";
+    };
+    serviceConfig.EnvironmentFile = lib.mkForce [
+      config.services.amc-peripheral.environmentFile
+      credentials
+    ];
+  };
+
   systemd.services.aseancity = {
     description = "ASEAN City browser game and dedicated multiplayer server";
     wantedBy = ["multi-user.target"];
-    after = ["network.target"];
+    requires = [keys];
+    after = ["network.target" keys];
     # The first infrastructure deploy precedes the private release upload.
     unitConfig.ConditionPathExists = entry;
     serviceConfig = {
@@ -43,9 +82,9 @@ in {
       StateDirectory = "aseancity";
       StateDirectoryMode = "0700";
       WorkingDirectory = "/var/lib/aseancity";
-      EnvironmentFile = "-/etc/aseancity.env";
+      EnvironmentFile = ["-/etc/aseancity.env" credentials];
       # Keep the listener private even if the environment file contains HOST.
-      ExecStart = "${pkgs.coreutils}/bin/env HOST=127.0.0.1 PORT=${port} SERVE_GAME=1 MAX_PLAYERS=100 ${pkgs.nodejs_22}/bin/node --experimental-strip-types ${entry}";
+      ExecStart = "${pkgs.coreutils}/bin/env HOST=127.0.0.1 PORT=${port} SERVE_GAME=1 MAX_PLAYERS=100 ${pkgs.nodejs_22}/bin/node --experimental-strip-types ${./discord.mjs} ${entry}";
       Restart = "on-failure";
       RestartSec = 5;
       TimeoutStopSec = 15;
