@@ -400,27 +400,20 @@
               # both hosts + published under releases/mods/. Clients install
               # GATE's AMC_Tires_V5.1_7.21_P.pak from the "AMC Tires" thread.
               "AMC_Tires_V5.1_7.21_Delta_P" = true;
-              # Overseas Import v7 REVISION (Catheon, 2026-12-27 Sharry drop,
-              # 0.7.21): author kept the v7 client filename but the build
-              # changed — 1,965 records vs 1,857 (+108 mirror meshes:
-              # RoomMirror + SideMirror_L/R for all 18 cars; 41 updated
-              # records incl. every BP_<Car>, EvoV/Fortuner SM_chassis01,
-              # Slot17 DealerComponent). Client pak 188,498,148 B, sha256
-              # cb7e9a62…f609. Server pak re-stripped with the SAME v2/v6/v7
-              # policy: DROP Textures/** (577) + their .ubulk,
-              # ReservedRegistration/Catalogs/** (6), Slots/SlotNN/
-              # DealerComponent.* (32), _cog/_paintfix/_paint2fix .txt (12)
-              # → 1,338 records, 181,267,150 B, sha256 277798f3…a66448;
-              # round-trip hash-list verified (added 0 / changed 0 / removed
-              # 627). Named _v7b_ so it does not collide with the Dec-26 v7
-              # server pak (179,351,906 B, 97199066…, still in both stores).
-              # Slot17 DealerComponent pad unchanged vs the live row:
-              # (65496.682, 641674.104, -8392.721), yaw -43.225.
-              # Staged .mod-cache/paks + /var/lib/mod-releases/mods on both
-              # hosts; staging-boot verified 2026-12-27 (Jeju, 0.7.21 B1193,
-              # clean boot + 1-player session, client paks 17/17 mounted).
-              # Activates at the next Mon/Thu scheduled restart.
-              "zzz_OverseasImport_Server_v7b_stripped_P" = true;
+              # Overseas Import v7 (Catheon, 2026-12-29 Sharry drop, 0.7.21) —
+              # the FULL client pak, byte-identical on server and client
+              # (standardised; the server re-strip is retired). 188,497,477 B,
+              # sha256 9cc98486…4a0, stored as OverseasImport_v7_P.pak in
+              # /var/lib/mod-releases/mods (the previous client build
+              # 188,498,148 / cb7e9a62… archived). The old stripped server pak
+              # (zzz_OverseasImport_Server_v7b_stripped_P, 277798f3…) dropped
+              # Slots/Slot17/DealerComponent.*, and the game creates the
+              # Fortuner showroom car from that DealerComponent at world load
+              # (the dealer-pad SpawnVehicle call never spawns Toyota_Fortuner
+              # on any pak). Staging-boot verified 2026-12-29 (Jeju 0.7.21
+              # B1193, clean boot, 0 errors, Fortuner present at its Slot17
+              # dealer point).
+              "OverseasImport_v7_P" = true;
               # 0.7.20 reference set (all OFF above the block). Re-enable a key
               # only after its 0.7.21 pak is staged + boot-tested.
               # 0.7.20 (dedi build 26722073). Mods with 0.7.20 paks:
@@ -1464,23 +1457,20 @@
                   # e1876eda…d6d7). APF_* rows inside the child table point at
                   # assets from GATE's APF pack (not shipped here).
                   "AMC_Tires_V5.1_7.21_Delta_P" = true;
-                  # Overseas Import v7 REVISION (Catheon, 2026-12-27 Sharry drop,
-                  # 0.7.21): author kept the v7 client filename but the build
-                  # changed — 1,965 records vs 1,857 (+108 mirror meshes:
-                  # RoomMirror + SideMirror_L/R for all 18 cars; 41 updated
-                  # records incl. every BP_<Car>, EvoV/Fortuner SM_chassis01,
-                  # Slot17 DealerComponent). Client pak 188,498,148 B, sha256
-                  # cb7e9a62…f609. Server pak re-stripped with the SAME v2/v6/v7
-                  # policy: DROP Textures/** (577) + their .ubulk,
-                  # ReservedRegistration/Catalogs/** (6), Slots/SlotNN/
-                  # DealerComponent.* (32), _cog/_paintfix/_paint2fix .txt (12)
-                  # → 1,338 records, 181,267,150 B, sha256 277798f3…a66448;
-                  # round-trip hash-list verified (added 0 / changed 0 / removed
-                  # 627). Named _v7b_ so it does not collide with the previous v7
-                  # server pak (8422fc40…, still in the store/cache). Staged in
-                  # .mod-cache/paks + /var/lib/mod-releases/mods. Dealer pad row
-                  # unchanged (Slot17 DealerComponent values are the same).
-                  "zzz_OverseasImport_Server_v7b_stripped_P" = true;
+                  # Overseas Import v7 (Catheon, 2026-12-29 Sharry drop, 0.7.21) —
+                  # the FULL client pak, byte-identical on server and client
+                  # (standardised; the server re-strip is retired). 188,497,477 B,
+                  # sha256 9cc98486…4a0, stored as OverseasImport_v7_P.pak in
+                  # /var/lib/mod-releases/mods (the previous client build
+                  # 188,498,148 / cb7e9a62… archived). The old stripped server pak
+                  # (zzz_OverseasImport_Server_v7b_stripped_P, 277798f3…) dropped
+                  # Slots/Slot17/DealerComponent.*, and the game creates the
+                  # Fortuner showroom car from that DealerComponent at world load
+                  # (the dealer-pad SpawnVehicle call never spawns Toyota_Fortuner
+                  # on any pak). Staging-boot verified 2026-12-29 (Jeju 0.7.21
+                  # B1193, clean boot, 0 errors, Fortuner present at its Slot17
+                  # dealer point).
+                  "OverseasImport_v7_P" = true;
                   CarPartsImport_P = false;
                   MoneyRun_P = false;
                   qxZap_CranyUnlocked_P = false;
