@@ -1,4 +1,9 @@
-{config, lib, pkgs, ...}: let
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}: let
   credentials = "/var/lib/aseancity-discord/bridge.env";
   keys = "aseancity-discord-keys.service";
   releases = "/var/lib/aseancity-releases";
