@@ -568,10 +568,12 @@
               MaxHousingPlotRentalDays = 15;
               HousingPlotRentalPriceRatio = 1.0;
               bAllowModdedVehicle = true;
-              # Native police whitelist: restrict police vehicles to players
-              # with the police role. PoliceRolePlayers is intentionally
-              # omitted (empty) for now.
-              bAllowPoliceVehicleByPlayerRole = true;
+              # Native police-vehicle whitelist is OFF (operator decision
+              # 2027-01-02): any player may spawn/drive police vehicles.
+              # The persisted police role list (18 players) no longer gates
+              # vehicles while this is false. Set true + populate
+              # PoliceRolePlayers to restore a whitelist.
+              bAllowPoliceVehicleByPlayerRole = false;
               NPCVehicleDensity = 0.5;
               NPCPoliceDensity = 0.0;
               bEnableHostWebAPIServer = true;
